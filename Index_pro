@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>생각의 계보 — 교부부터 현대까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+<style>
+  :root{
+    --ink:#0e1218;            /* 더 깊어진 잉크색 배경 */
+    --ink-2:#1b222d;
+    --ink-3:#232c3a;
+    --parchment:#e9e2d0;
+    --parchment-dim:#9a9484;
+    --th:#d9a441;             /* 신학자: 호박색 스테인드글라스 */
+    --ph:#5b8dd6;             /* 철학자: 청금석 */
+    --ps:#c65b6e;             /* 심리학자: 석류석 */
+    --th-rgb:217,164,65;
+    --ph-rgb:91,141,214;
+    --ps-rgb:198,91,110;
+    --concept:#b48ee0;         /* 개념 네트워크 전용 색 (보라) — th/ph/ps, in/out과 모두 구분됨 */
+    --concept-rgb:180,142,224;
+    --school:#79c98e;          /* 학파·전통 네트워크 전용 색 (초록) — 다른 모든 색과 구분됨 */
+    --school-rgb:121,201,142;
+    --line-crit:#9099b0;       /* 반발·비판·결별(점선) 전용 색 — 방향(뿌리/가지)과 무관하게 항상 이 색 */
+    --line-crit-rgb:144,153,176;
+    --line-in:#f472b6;        /* 영향을 '받은' 선 (선구자 → 선택 인물) — 호박색(신학자)과 겹치지 않는 로즈핑크 */
+    --line-in-rgb:244,114,182;
+    --line-out:#7fd1c0;
+    --era-band:rgba(233,226,208,0.03);
+    --glass:rgba(255,255,255,.045);
+    --glass-strong:rgba(255,255,255,.08);
+    --glass-border:rgba(255,255,255,.10);
+    --glass-border-strong:rgba(255,255,255,.20);
+    --header-h:92px;
+    --serif:'Gowun Batang','Noto Serif KR','Nanum Myeongjo',Georgia,serif;
+    --sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(ellipse 1100px 750px at 15% -12%, rgba(var(--th-rgb),.09), transparent 60%),
+      radial-gradient(ellipse 1000px 700px at 100% 8%, rgba(var(--ph-rgb),.07), transparent 55%),
+      radial-gradient(ellipse 900px 600px at 60% 110%, rgba(var(--ps-rgb),.05), transparent 55%),
+      var(--ink);
+    color:var(--parchment);
+    font-family:var(--sans);
+    overflow:hidden;
+    position:relative;
+  }
+  /* 은은한 그레인 텍스처 — 평면 다크 UI에 깊이감을 더함 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.035;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(154,148,132,.32);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(154,148,132,.55);background-clip:content-box}
+
+  /* ───────── 헤더 (플로팅 글래스) ───────── */
+  header{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    margin:12px 12px 0;padding:15px 22px;
+    border-radius:20px;
+    background:linear-gradient(155deg, rgba(255,255,255,.06), rgba(255,255,255,.015)), rgba(19,24,32,.55);
+    backdrop-filter:blur(22px) saturate(150%);
+    -webkit-backdrop-filter:blur(22px) saturate(150%);
+    border:1px solid var(--glass-border);
+    box-shadow:0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+    position:relative;z-index:40;
+  }
+  .title-block h1{
+    font-family:var(--serif);
+    font-size:23px;font-weight:700;letter-spacing:.5px;
+  }
+  .title-block h1 em{
+    font-style:normal;background-image:linear-gradient(120deg,#f4f2ec,#b9c8e6 50%,#f4f2ec);
+    background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 7s ease-in-out infinite;
+  }
+  @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .title-block p{font-size:11.5px;color:var(--parchment-dim);margin-top:3px;letter-spacing:.4px}
+
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 14px;border-radius:999px;cursor:pointer;user-select:none;
+    font-size:12.5px;font-weight:500;border:1px solid var(--glass-border);
+    background:var(--glass);color:var(--parchment);
+    transition:all .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .chip .dot{width:8px;height:8px;border-radius:50%}
+  .chip[data-cat="th"] .dot{background:var(--th)}
+  .chip[data-cat="ph"] .dot{background:var(--ph)}
+  .chip[data-cat="ps"] .dot{background:var(--ps)}
+  .chip[data-cat="th"]:not(.off){box-shadow:0 0 0 1px rgba(var(--th-rgb),.35), 0 0 16px rgba(var(--th-rgb),.16)}
+  .chip[data-cat="ph"]:not(.off){box-shadow:0 0 0 1px rgba(var(--ph-rgb),.35), 0 0 16px rgba(var(--ph-rgb),.16)}
+  .chip[data-cat="ps"]:not(.off){box-shadow:0 0 0 1px rgba(var(--ps-rgb),.35), 0 0 16px rgba(var(--ps-rgb),.16)}
+  .chip.off{opacity:.38;filter:grayscale(.8)}
+  .chip:hover{background:var(--glass-strong);border-color:var(--glass-border-strong);transform:translateY(-1px)}
+  .chip:active{transform:scale(.96)}
+
+  .searchwrap{position:relative;display:flex;align-items:center}
+  .searchwrap svg{position:absolute;left:12px;width:13px;height:13px;color:var(--parchment-dim);pointer-events:none}
+  #search{
+    background:var(--glass);border:1px solid var(--glass-border);
+    color:var(--parchment);border-radius:999px;padding:7px 14px 7px 32px;
+    font-size:13px;width:170px;outline:none;transition:all .25s cubic-bezier(.2,.8,.2,1);
+  }
+  #search:focus{border-color:var(--th);background:var(--glass-strong);box-shadow:0 0 0 3px rgba(var(--th-rgb),.15)}
+  #suggest,#conceptDrop,#schoolDrop{
+    position:absolute;top:40px;left:0;width:250px;max-height:260px;overflow:auto;
+    background:rgba(27,34,45,.85);backdrop-filter:blur(20px);
+    border:1px solid var(--glass-border-strong);border-radius:14px;padding:6px;
+    display:none;z-index:60;box-shadow:0 14px 34px rgba(0,0,0,.55);
+  }
+  #suggest div,#conceptDrop div,#schoolDrop div{padding:8px 12px;font-size:13px;cursor:pointer;display:flex;gap:8px;align-items:center;border-radius:9px;transition:background .15s}
+  #suggest div:hover,#conceptDrop div:hover,#schoolDrop div:hover{background:var(--glass-strong)}
+  #suggest .sdot,#conceptDrop .sdot,#schoolDrop .sdot{width:8px;height:8px;border-radius:50%;flex:none}
+
+  .zoombox{display:flex;gap:6px}
+  .zoombox button{
+    width:30px;height:30px;padding:0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--glass);color:var(--parchment);border:1px solid var(--glass-border);
+    cursor:pointer;transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .zoombox svg{width:14px;height:14px}
+  .erabtn{
+    background:var(--glass);color:var(--parchment);border:1px solid var(--glass-border);
+    border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .zoombox button:hover,.erabtn:hover{border-color:var(--th);color:var(--th);background:var(--glass-strong);transform:translateY(-1px)}
+  .zoombox button:active{transform:scale(.92)}
+
+  /* ───────── 메인 레이아웃 ───────── */
+  .stage{display:flex;height:calc(100vh - var(--header-h))}
+  .scroller{
+    flex:1;overflow:auto;position:relative;
+    scrollbar-color:#3a4557 var(--ink);
+    touch-action:pan-x pan-y;   /* 모바일: 두 손가락 핀치는 JS 줌으로 처리 */
+  }
+  .canvas{position:relative}
+
+  /* 시대 축 (상단 고정, 살짝 블러) */
+  .axis{
+    position:sticky;top:0;z-index:30;height:58px;
+    background:linear-gradient(180deg,rgba(14,18,24,.95),rgba(14,18,24,.78));
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .axis .tick{
+    position:absolute;top:34px;font-size:10.5px;color:var(--parchment-dim);
+    transform:translateX(-50%);font-variant-numeric:tabular-nums;
+  }
+  .axis .tickline{position:absolute;top:50px;width:1px;height:8px;background:rgba(233,226,208,.25)}
+  .era-label{
+    position:absolute;top:6px;height:22px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:12px;letter-spacing:2px;color:var(--parchment-dim);
+    border-left:1px solid rgba(233,226,208,.2);
+    overflow:hidden;white-space:nowrap;
+  }
+  .era-col{position:absolute;top:0;bottom:0;background:var(--era-band);border-left:1px solid rgba(233,226,208,.06)}
+
+  /* 카테고리 섹션 */
+  .sect-header{
+    position:sticky;left:12px;display:inline-flex;align-items:center;
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:1.5px;
+    padding:6px 14px;margin:0;border-radius:999px;z-index:5;cursor:pointer;user-select:none;
+    background:var(--glass);border:1px solid var(--glass-border);
+    color:var(--parchment-dim);
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .sect-header:hover{background:var(--glass-strong);border-color:var(--glass-border-strong);color:var(--parchment)}
+  .sect-header .swatch{display:inline-block;width:9px;height:9px;margin-right:8px;vertical-align:middle;border-radius:50%}
+  .sect-header .count{font-family:var(--sans);font-size:10px;font-weight:400;letter-spacing:0;color:var(--parchment-dim);margin-left:8px;opacity:.75}
+  .sect-header:hover .count{color:var(--th)}
+
+  /* 인물 바 */
+  .bar{
+    position:absolute;height:25px;border-radius:13px;
+    display:flex;align-items:center;
+    font-size:11.5px;cursor:pointer;white-space:nowrap;
+    transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .25s, filter .25s, opacity .25s;
+    border:1px solid rgba(0,0,0,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -7px 10px -7px rgba(0,0,0,.3);
+  }
+  .bar .inner{padding:0 9px;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:#14151a}
+  .bar.cat-th{background:linear-gradient(180deg,#f0c674,#c8933a)}
+  .bar.cat-ph{background:linear-gradient(180deg,#8bb3ea,#4a7bc4)}
+  .bar.cat-ps{background:linear-gradient(180deg,#e0899a,#b04a5e)}
+  .bar.living{border-top-right-radius:2px;border-bottom-right-radius:2px;
+    -webkit-mask-image:linear-gradient(90deg,#000 85%,rgba(0,0,0,.35));
+            mask-image:linear-gradient(90deg,#000 85%,rgba(0,0,0,.35));}
+  .bar:hover{transform:translateY(-1.5px);z-index:8}
+  .bar.cat-th:hover{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 6px 18px rgba(0,0,0,.5),0 0 24px rgba(var(--th-rgb),.55)}
+  .bar.cat-ph:hover{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 6px 18px rgba(0,0,0,.5),0 0 24px rgba(var(--ph-rgb),.55)}
+  .bar.cat-ps:hover{box-shadow:0 0 0 2px rgba(255,255,255,.75),0 6px 18px rgba(0,0,0,.5),0 0 24px rgba(var(--ps-rgb),.55)}
+  .bar.selected{box-shadow:0 0 0 2.5px #fff,0 0 30px 6px rgba(233,178,75,.5);z-index:9;transform:translateY(-1.5px)}
+  .bar.related-in{box-shadow:0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 4px var(--line-in), 0 0 18px rgba(var(--line-in-rgb),.4)}
+  .bar.related-out{box-shadow:0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 4px var(--line-out), 0 0 18px rgba(127,209,192,.4)}
+  .bar.concept-link{box-shadow:0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 4px var(--concept), 0 0 18px rgba(var(--concept-rgb),.5)}
+  .bar.school-link{box-shadow:0 0 0 1.5px rgba(255,255,255,.9), 0 0 0 4px var(--school), 0 0 18px rgba(var(--school-rgb),.5)}
+  .bar:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+  .bar.approx{border-style:dashed;border-color:rgba(0,0,0,.55)}
+  .dimmed .bar{opacity:.16;filter:grayscale(.6)}
+  .dimmed .bar.selected,.dimmed .bar.related-in,.dimmed .bar.related-out,.dimmed .bar.concept-link,.dimmed .bar.school-link{opacity:1;filter:none}
+
+  .workdot{
+    position:absolute;top:100%;width:8px;height:9px;
+    background:linear-gradient(180deg, rgba(255,253,246,.95), rgba(255,253,246,.15)) center/2px 100% no-repeat;
+    z-index:3;cursor:pointer;
+    transition:height .18s cubic-bezier(.2,.8,.2,1), filter .18s;
+  }
+  .bar.cat-th .workdot{filter:drop-shadow(0 0 3px rgba(var(--th-rgb),.85))}
+  .bar.cat-ph .workdot{filter:drop-shadow(0 0 3px rgba(var(--ph-rgb),.85))}
+  .bar.cat-ps .workdot{filter:drop-shadow(0 0 3px rgba(var(--ps-rgb),.85))}
+  .workdot:hover{height:14px;filter:drop-shadow(0 0 5px rgba(255,255,255,.9))}
+
+  /* 영향 관계 SVG — 유리창을 투과하는 빛줄기처럼 은은하게 발광
+     (개별 path마다 filter를 걸면 계보추적처럼 선이 많을 때 느려지므로,
+      아래 .glowcopy 레이어 전체에 필터 하나만 적용하는 방식을 사용) */
+  #links{position:absolute;top:0;left:0;pointer-events:none;z-index:6}
+  #links path{fill:none}
+  #links .crisp{stroke-width:2;opacity:.95}
+  #links .crisp.in{stroke:var(--line-in)}
+  #links .crisp.out{stroke:var(--line-out)}
+  #links .crisp.concept{stroke:var(--concept)}
+  #links .crisp.school{stroke:var(--school)}
+  #links .crisp.crit{stroke:var(--line-crit);stroke-dasharray:6 4}
+  #links .glowcopy{stroke-width:3.4;opacity:.75}
+  #links .glowcopy.in{stroke:var(--line-in)}
+  #links .glowcopy.out{stroke:var(--line-out)}
+  #links .glowcopy.concept{stroke:var(--concept)}
+  #links .glowcopy.school{stroke:var(--school)}
+  #links .glowcopy.crit{stroke:var(--line-crit)}
+
+  /* 툴팁 */
+  #tip{
+    position:fixed;z-index:80;pointer-events:none;display:none;
+    background:rgba(27,34,45,.82);backdrop-filter:blur(16px);
+    border:1px solid var(--glass-border-strong);
+    border-radius:12px;padding:9px 13px;font-size:12px;max-width:260px;
+    box-shadow:0 14px 34px rgba(0,0,0,.55);
+  }
+  #tip b{font-family:var(--serif);font-size:13px}
+  #tip .yrs{color:var(--parchment-dim);margin-left:6px}
+
+  /* ───────── 상세 패널 (플로팅 글래스 카드) ───────── */
+  aside{
+    width:320px;flex:none;overflow-y:auto;
+    margin:12px 12px 12px 0;border-radius:20px;
+    background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), rgba(27,34,45,.62);
+    backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid var(--glass-border);
+    box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+    padding:22px;display:none;
+  }
+  aside.open{display:block;animation:panelIn .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes panelIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  aside .cat-tag{
+    display:inline-block;font-size:11px;padding:4px 12px;border-radius:999px;
+    color:#14151a;font-weight:700;letter-spacing:1px;margin-bottom:10px;
+  }
+  aside .cat-tag.concept-tag{background:var(--concept)}
+  aside .cat-tag.school-tag{background:var(--school)}
+  .relchip.concept-chip{border-color:rgba(var(--concept-rgb),.35)}
+  .relchip.concept-chip:hover{border-color:var(--concept);background:rgba(var(--concept-rgb),.12)}
+  .relchip.school-chip{border-color:rgba(var(--school-rgb),.35)}
+  .relchip.school-chip:hover{border-color:var(--school);background:rgba(var(--school-rgb),.12)}
+  aside h2{font-family:var(--serif);font-size:22px;line-height:1.25}
+  aside .en{font-size:12.5px;color:var(--parchment-dim);margin-top:2px}
+  aside .years{font-size:13px;color:var(--th);margin:6px 0 12px;font-family:var(--serif);letter-spacing:1px}
+  aside .desc{font-size:13.5px;line-height:1.7;color:var(--parchment);opacity:.92;
+    border-left:2px solid rgba(233,226,208,.2);padding-left:12px;margin-bottom:18px}
+  aside h3{
+    font-size:12px;letter-spacing:2px;color:var(--parchment-dim);
+    margin:18px 0 8px;font-weight:600;
+  }
+  .worklist{list-style:none}
+  .worklitem{
+    border-radius:12px;margin-bottom:4px;cursor:pointer;
+    background:var(--glass);border:1px solid transparent;
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .worklitem:hover{background:var(--glass-strong);border-color:var(--glass-border)}
+  .worklitem .wtop{display:flex;align-items:center;gap:10px;padding:8px 10px}
+  .worklitem .wy{color:var(--th);font-family:var(--serif);flex:none;width:40px;text-align:right;font-size:12px}
+  .worklitem .wt{flex:1;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .worklitem .wchev{flex:none;font-size:10px;color:var(--parchment-dim);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  .worklitem.open .wchev{transform:rotate(180deg);color:var(--th)}
+  .worklitem .wdetail{display:none;padding:0 12px 12px 12px}
+  .worklitem.open .wdetail{display:block;animation:panelIn .25s cubic-bezier(.2,.8,.2,1)}
+  .worklitem .wrow{font-size:12.5px;line-height:1.65;color:var(--parchment);opacity:.9;margin-top:6px}
+  .worklitem .wrow b{display:block;font-size:10.5px;letter-spacing:1.5px;color:var(--parchment-dim);
+    font-weight:600;margin-bottom:2px;text-transform:uppercase}
+  .worklitem:focus-visible{outline:none;box-shadow:0 0 0 2.5px rgba(255,255,255,.6),0 0 14px rgba(255,255,255,.3)}
+
+  .tracetoggle{display:flex;gap:8px;margin:4px 0 18px}
+  .tbtn{
+    flex:1;padding:8px 6px;font-size:11.5px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--glass-border);background:var(--glass);color:var(--parchment-dim);
+    transition:all .2s cubic-bezier(.2,.8,.2,1);text-align:center;
+  }
+  .tbtn:hover{border-color:var(--th);color:var(--th);background:var(--glass-strong)}
+  .tbtn.active{background:linear-gradient(135deg,#f3cd85,#d9a441);color:#14151a;font-weight:700;
+    border-color:transparent;box-shadow:0 0 16px rgba(var(--th-rgb),.45)}
+  .tracegen{margin-bottom:10px}
+  .tgbadge{display:inline-block;font-size:10.5px;letter-spacing:1px;color:var(--parchment-dim);
+    background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;
+    padding:2px 10px;margin-bottom:6px}
+  .relwrap{display:flex;flex-wrap:wrap;gap:6px}
+  .relchip{
+    font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer;
+    background:var(--glass);border:1px solid var(--glass-border);
+    transition:all .2s cubic-bezier(.2,.8,.2,1);display:inline-flex;align-items:center;gap:6px;
+  }
+  .relchip:hover{border-color:#fff;background:var(--glass-strong);transform:translateY(-1px)}
+  .relchip .rdot{width:7px;height:7px;border-radius:50%}
+  .relchip .note{color:var(--parchment-dim);font-size:11px}
+  .closebtn{
+    float:right;background:var(--glass);border:1px solid var(--glass-border);color:var(--parchment-dim);
+    font-size:15px;cursor:pointer;line-height:1;width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .closebtn:hover{background:var(--glass-strong);color:#fff;border-color:var(--glass-border-strong);transform:rotate(90deg)}
+  .legend{font-size:11.5px;color:var(--parchment-dim);margin-top:20px;line-height:1.8;
+    border-top:1px solid rgba(233,226,208,.1);padding-top:12px}
+  .legend .lsw{display:inline-block;width:20px;height:2px;vertical-align:middle;margin-right:5px}
+
+  /* ───────── 역사적 사건 레이어 ───────── */
+  .evline{
+    position:absolute;top:58px;bottom:0;width:0;
+    border-left:1px dashed rgba(233,226,208,.28);
+    pointer-events:none;
+  }
+  .evlabel{
+    position:absolute;transform:translateX(-50%);
+    font-size:10.5px;color:var(--parchment);white-space:nowrap;
+    background:rgba(27,34,45,.82);backdrop-filter:blur(8px);
+    border:1px solid var(--glass-border);border-radius:999px;
+    padding:3px 10px;cursor:pointer;z-index:6;user-select:none;
+    transition:all .2s cubic-bezier(.2,.8,.2,1);
+  }
+  .evlabel .evy{color:var(--parchment-dim);font-variant-numeric:tabular-nums;margin-right:5px}
+  .evlabel:hover,.evlabel:focus-visible{background:rgba(40,50,64,.92);border-color:var(--glass-border-strong);transform:translateX(-50%) translateY(-1px)}
+  .cat-tag.event-tag{background:#8a93a8;color:#14151a}
+  @media (pointer:coarse){ .evlabel{font-size:12px;padding:6px 12px} }
+
+  /* ───────── 색각 이상 대응: 색 + 선 '모양'으로 이중 구분 ─────────
+     뿌리(in)=실선 / 가지(out)=긴 점선 / 비판(crit)=짧은 점점선 /
+     개념(concept)=실선(보라) / 학파(school)=중간 점선(초록) */
+  #links .crisp.out,#links .glowcopy.out{stroke-dasharray:13 7}
+  #links .crisp.school,#links .glowcopy.school{stroke-dasharray:9 5}
+  #links .crisp.crit,#links .glowcopy.crit{stroke-dasharray:2.5 6;stroke-linecap:round}
+
+  /* ───────── 글자 크기 단계 (가A 버튼) ───────── */
+  body.fs-lg #panel, body.fs-lg #tip, body.fs-lg .hint, body.fs-lg .modal-card,
+  body.fs-lg #suggest, body.fs-lg #conceptDrop, body.fs-lg #schoolDrop, body.fs-lg .evlabel{zoom:1.15}
+  body.fs-xl #panel, body.fs-xl #tip, body.fs-xl .hint, body.fs-xl .modal-card,
+  body.fs-xl #suggest, body.fs-xl #conceptDrop, body.fs-xl #schoolDrop, body.fs-xl .evlabel{zoom:1.34}
+
+  /* ───────── 모션 민감 사용자 배려 ───────── */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* 스크린리더 전용 안내 영역 */
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  .hint{
+    position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+    font-size:12px;color:var(--parchment-dim);
+    background:rgba(20,25,33,.7);backdrop-filter:blur(14px);
+    padding:7px 18px;border-radius:999px;border:1px solid var(--glass-border);
+    z-index:20;pointer-events:none;transition:opacity .5s;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+
+  /* ───────── 계보추적 미니맵 ───────── */
+  .minimap{
+    position:fixed;left:16px;bottom:16px;width:250px;height:126px;
+    background:rgba(27,34,45,.75);backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--glass-border-strong);border-radius:14px;
+    box-shadow:0 14px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+    z-index:25;padding:8px 10px;display:none;
+  }
+  .minimap.show{display:block;animation:panelIn .3s cubic-bezier(.2,.8,.2,1)}
+  .minimap .mm-title{
+    font-size:10px;letter-spacing:1.5px;color:var(--parchment-dim);margin-bottom:5px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .minimap svg{width:100%;height:calc(100% - 16px);cursor:pointer;display:block}
+  .minimap circle.mmdot{transition:r .15s}
+  .minimap circle.mmdot.th{fill:var(--th)}
+  .minimap circle.mmdot.ph{fill:var(--ph)}
+  .minimap circle.mmdot.ps{fill:var(--ps)}
+  .minimap circle.mmdot.sel{fill:#fff;stroke:var(--th);stroke-width:1.6}
+  .minimap line.mmin{stroke:var(--line-in);stroke-width:1;opacity:.6}
+  .minimap line.mmout{stroke:var(--line-out);stroke-width:1;opacity:.6}
+  .minimap line.mmconcept{stroke:var(--concept);stroke-width:1;opacity:.65}
+  .minimap line.mmschool{stroke:var(--school);stroke-width:1;opacity:.65}
+  .minimap rect.mmviewport{fill:rgba(255,255,255,.09);stroke:rgba(255,255,255,.55);stroke-width:1}
+
+  /* ───────── 사용법 모달 ───────── */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(8,10,14,.6);backdrop-filter:blur(6px);
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-backdrop.show{display:flex;animation:panelIn .25s cubic-bezier(.2,.8,.2,1)}
+  .modal-card{
+    position:relative;width:100%;max-width:540px;max-height:82vh;overflow-y:auto;
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)), rgba(27,34,45,.85);
+    backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid var(--glass-border-strong);border-radius:20px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+    padding:26px 28px;
+  }
+  .modal-card h2{font-family:var(--serif);font-size:22px;margin-bottom:14px}
+  .modal-card h4{
+    font-size:12px;letter-spacing:1.5px;color:var(--th);font-weight:600;
+    margin:18px 0 6px;text-transform:uppercase;
+  }
+  .modal-card h4:first-of-type{margin-top:0}
+  .modal-card p{font-size:13.5px;line-height:1.75;color:var(--parchment);opacity:.92}
+  .modal-card b{color:var(--parchment);font-weight:600}
+  .modal-card .closebtn{position:absolute;top:18px;right:18px}
+
+  @media (max-width:760px){
+    .minimap{display:none !important}
+  }
+
+  /* ───────── 터치 기기: 손끝 크기에 맞춘 히트 영역 ───────── */
+  @media (pointer:coarse){
+    .bar{height:30px;border-radius:15px}
+    .workdot{width:14px;background-size:2.5px 100%}
+    .relchip{padding:8px 14px;font-size:12.5px}
+    .worklitem .wtop{padding:11px 10px}
+    .tbtn{padding:11px 6px}
+    .closebtn{width:34px;height:34px}
+  }
+
+  /* ───────── 모바일 레이아웃 ───────── */
+  @media (max-width:760px){
+    header{
+      margin:8px 8px 0;border-radius:16px;padding:10px 12px;gap:8px;
+    }
+    .title-block h1{font-size:18px}
+    .title-block p{font-size:10px}
+    /* 컨트롤: 세로로 쌓지 않고 한 줄 가로 스크롤 — 헤더 높이를 아낀다 */
+    .controls{
+      margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;
+      -webkit-overflow-scrolling:touch;padding-bottom:2px;gap:8px;
+      scrollbar-width:none;
+    }
+    .controls::-webkit-scrollbar{display:none}
+    .chip,.erabtn{flex:none;font-size:12px;padding:6px 12px}
+    .searchwrap{flex:none}
+    #search{width:130px;font-size:16px;padding:6px 12px 6px 30px} /* 16px: iOS 자동 확대 방지 */
+    #suggest,#conceptDrop,#schoolDrop{position:fixed;top:auto;left:8px;right:8px;width:auto;max-height:45vh}
+    .stage{height:calc(100dvh - var(--header-h))}
+    aside{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;max-height:52vh;margin:0;
+      border-radius:20px 20px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));
+      border:1px solid var(--glass-border);border-bottom:none;
+      z-index:50;box-shadow:0 -14px 40px rgba(0,0,0,.55)}
+    aside.open{animation:panelInMobile .35s cubic-bezier(.2,.8,.2,1)}
+    /* 바텀시트 손잡이 */
+    aside.open::before{
+      content:"";display:block;width:44px;height:4px;border-radius:999px;
+      background:rgba(233,226,208,.28);margin:0 auto 12px;
+    }
+    @keyframes panelInMobile{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .hint{bottom:12px;font-size:11px;max-width:88vw;text-align:center;padding:6px 14px}
+    #tip{display:none !important} /* 터치에서는 hover 툴팁 대신 탭→패널로 */
+  }
+  @media (max-width:760px) and (min-width:0){
+    html{height:100dvh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important}
+  }
+
+  /* 유리 버튼류 전체에 통일된 포커스 링 (키보드 탐색 시 브라우저 기본 파란 테두리 대신) */
+  .chip:focus-visible, .zoombox button:focus-visible, .erabtn:focus-visible,
+  .tbtn:focus-visible, .relchip:focus-visible, .closebtn:focus-visible,
+  .sect-header:focus-visible{
+    outline:none;
+    box-shadow:0 0 0 2.5px rgba(255,255,255,.6), 0 0 14px rgba(255,255,255,.3);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>생각의 <em>계보</em></h1>
+    <p>교부 시대부터 현대까지 — 신학 · 철학 · 심리학의 흐름</p>
+  </div>
+  <div class="controls">
+    <span class="chip" data-cat="th"><span class="dot"></span>신학자</span>
+    <span class="chip" data-cat="ph"><span class="dot"></span>철학자</span>
+    <span class="chip" data-cat="ps"><span class="dot"></span>심리학자</span>
+    <div class="searchwrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search" type="text" placeholder="인물·개념·학파 검색…" autocomplete="off">
+      <div id="suggest"></div>
+    </div>
+    <div class="zoombox">
+      <button id="zoomOut" title="축소"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      <button id="zoomIn" title="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg></button>
+    </div>
+    <select class="erabtn" id="eraSelect">
+      <option value="">시대 이동…</option>
+    </select>
+    <div class="searchwrap" id="conceptWrap">
+      <button class="erabtn" id="conceptBtn">💡 개념 지도</button>
+      <div id="conceptDrop"></div>
+    </div>
+    <div class="searchwrap" id="schoolWrap">
+      <button class="erabtn" id="schoolBtn">🏛 학파·전통</button>
+      <div id="schoolDrop"></div>
+    </div>
+    <button class="erabtn" id="eventBtn" aria-pressed="true" title="역사적 사건 표시 켜기/끄기">🗓 사건</button>
+    <button class="erabtn" id="fontBtn" title="글자 크기 조절 (보통 → 크게 → 아주 크게)">가A</button>
+    <button class="erabtn" id="helpBtn">❓ 사용법</button>
+  </div>
+</header>
+
+<div class="modal-backdrop" id="helpBackdrop">
+  <div class="modal-card">
+    <button class="closebtn" id="helpClose">×</button>
+    <h2>사용법</h2>
+
+    <h4>둘러보기</h4>
+    <p>인물 막대를 클릭(탭)하면 상세 정보가 열립니다. 마우스 휠이나 드래그로 스크롤하고, 확대·축소 버튼이나 "시대 이동" 메뉴로 원하는 시기로 바로 이동할 수 있어요. 모바일에서는 두 손가락을 벌리고 오므리는 핀치 동작으로도 확대·축소가 됩니다. 상단의 신학자·철학자·심리학자 칩을 누르면 분야별로 켜고 끌 수 있고, 각 분야 제목을 누르면 그 구간을 통째로 접고 펼 수 있습니다.</p>
+
+    <h4>저작 살펴보기</h4>
+    <p>인물 패널의 "주요 저작"을 누르면 그 책이 쓰인 배경과 핵심 줄거리·요지가 아래로 펼쳐집니다. 막대 아래 붙은 얇은 눈금이 그 저작이 출간된 시점이에요 — 클릭하면 해당 저작이 패널에서 바로 펼쳐집니다.</p>
+
+    <h4>영향 관계 읽는 법</h4>
+    <p>색으로 구분하기 어려운 분들을 위해 모든 관계는 <b>색 + 선 모양</b> 두 가지로 함께 구분됩니다.</p>
+    <p>
+      <span class="lsw" style="background:var(--line-in)"></span> <b>뿌리</b> — 영향을 받은 원천 (분홍색 · <b>실선</b> 화살표)<br>
+      <span class="lsw" style="background:repeating-linear-gradient(90deg,var(--line-out) 0 11px,transparent 11px 17px)"></span> <b>가지</b> — 영향을 준 후예 (청록색 · <b>긴 점선</b> 화살표)<br>
+      <span class="lsw" style="background:repeating-linear-gradient(90deg,var(--line-crit) 0 3px,transparent 3px 9px)"></span> <b>비판·결별</b> — 반발·논쟁으로 이어진 관계 (회청색 · <b>짧은 점점선</b>), 방향과 무관하게 항상 이 표시<br>
+      <span class="lsw" style="background:var(--concept)"></span> <b>개념</b> — 같은 개념으로 연결 (보라색 · <b>실선</b>, 시대순)<br>
+      <span class="lsw" style="background:repeating-linear-gradient(90deg,var(--school) 0 8px,transparent 8px 13px)"></span> <b>학파</b> — 같은 학파·전통 (초록색 · <b>중간 점선</b>, 시대순)
+    </p>
+
+    <h4>역사적 사건</h4>
+    <p>타임라인 위쪽의 작은 알약 모양 표시가 니케아 공의회, 95개조 반박문, 제1차 세계대전 같은 굵직한 사건들이에요. 눌러보면 그 사건이 사상의 흐름에 어떤 물길을 냈는지 짧은 설명이 열립니다. 사상은 진공에서 나오지 않으니까요 — 바르트의 『로마서 강해』(1919)를 제1차 세계대전(1914) 옆에 놓고 보면 왜 그 책이 '폭탄'이었는지 보입니다. 헤더의 "🗓 사건" 버튼으로 표시를 켜고 끌 수 있어요.</p>
+
+    <h4>접근성</h4>
+    <p>헤더의 <b>"가A" 버튼</b>을 누르면 패널·설명 글자가 보통 → 크게 → 아주 크게 3단계로 커집니다. 운영체제에서 "동작 줄이기(모션 감소)"를 켜 두셨다면 화면 전환·애니메이션이 자동으로 꺼지고, 화면 낭독기(스크린리더) 사용 시 인물·학파를 선택할 때마다 요약 안내가 음성으로 제공됩니다.</p>
+
+    <h4>전체 계보 추적</h4>
+    <p>인물 패널에서 "전체 계보 추적"을 누르면 최대 6단계까지 이어지는 사상의 흐름을 볼 수 있어요. 멀어질수록 선이 옅어지고, 아래 목록도 단계별로 묶여서 나옵니다. 화면 왼쪽 아래 나타나는 미니맵으로 전체 그림을 한눈에 보고, 미니맵을 클릭하면 그 시점으로 바로 이동할 수 있어요.</p>
+
+    <h4>개념 지도</h4>
+    <p>헤더의 "💡 개념 지도" 버튼이나 검색창으로 로고스·은총·실존 같은 핵심 개념을 찾아보세요. 개념을 열면 보라색 선으로 관련 사상가들이 시대순으로 이어집니다. 인물 패널에도 "연결된 핵심 개념" 칩이 있어서, 사람에서 출발해 개념으로 넘어갈 수도 있어요.</p>
+
+    <h4>학파·전통</h4>
+    <p>"🏛 학파·전통" 버튼으로 칼뱅주의, 신칼뱅주의, 독일철학 전통, 프랑스 현대철학, 분석철학 같은 사상적 계열을 열어보세요. 같은 학파에 속한 사상가들이 초록색 선으로 시대순으로 이어집니다. 인물 패널의 "소속 학파·전통" 칩으로 사람에서 학파로 건너갈 수도 있어요. 한 사람이 여러 학파에 걸쳐 있을 수 있고, 소속의 성격(창시·계승·비판적 수용 등)은 칩 옆의 짧은 설명으로 구분됩니다.</p>
+
+    <h4>그 밖의 표시</h4>
+    <p>테두리가 점선인 인물은 생몰연대가 전승·추정에 가깝다는 뜻이에요. 오른쪽 끝이 서서히 흐려지는 막대는 아직 생존해 있는 인물입니다.</p>
+  </div>
+</div>
+<div class="stage">
+  <div class="scroller" id="scroller">
+    <div class="canvas" id="canvas">
+      <svg id="links"></svg>
+    </div>
+  </div>
+  <aside id="panel"></aside>
+</div>
+
+<div id="tip"></div>
+<div class="minimap" id="minimap">
+  <div class="mm-title"><span id="mmTitle">계보 미니맵</span><span id="mmCount"></span></div>
+  <svg id="minimapSvg" viewBox="0 0 240 100" preserveAspectRatio="none"></svg>
+</div>
+<div class="hint" id="hint">인물 막대를 클릭(또는 Tab+Enter)하면 영향 관계가 나타납니다 · "🏛 학파·전통"과 "💡 개념 지도"도 눌러보세요</div>
+<div id="srAnnounce" class="visually-hidden" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   데이터: category  th=신학자 ph=철학자 ps=심리학자
+   influences: "id" 또는 ["id","비고"]  (비고에 '반발/비판' 포함 시 점선)
+   ========================================================== */
+const FIGURES = [
+{id:"ignatius",cat:"th",name:"이그나티우스",en:"Ignatius of Antioch",b:35,d:108,approx:true,
+ desc:'안디옥의 감독. 로마로 압송되며 일곱 교회에 서신을 남겼고, 감독 중심의 교회 일치와 성찬 신학의 씨앗을 뿌렸다.',
+ works:[{y:107,t:'에베소인들에게 보내는 편지',bg:'로마로 압송되어 순교를 앞두고 소아시아 여러 교회 사절단을 만난 뒤 서머나에서 썼다.',sum:'감독을 중심으로 한 교회의 하나됨과 이단(가현설)에 대한 경계를 당부한다.'},
+  {y:107,t:'마그네시아인들에게 보내는 편지',bg:'같은 압송 여정 중 마그네시아 교회의 사절을 만난 후 작성했다.',sum:'유대주의로 되돌아가려는 흐름을 경계하며 그리스도 안에서 사는 새로운 삶을 강조한다.'},
+  {y:107,t:'트랄레스인들에게 보내는 편지',bg:'트랄레스 교회 감독 폴리비우스가 서머나까지 그를 찾아온 뒤 답례로 썼다.',sum:'감독·장로·집사의 삼중 직제에 순종할 것과 그리스도의 참된 육신적 고난을 강조한다.'},
+  {y:107,t:'로마인들에게 보내는 편지',bg:'순교가 임박한 상황에서, 로마 성도들이 자신의 처형을 막으려 개입하지 않기를 바라며 썼다.',sum:'자신을 위해 구명 운동을 하지 말아 달라 호소하며, 순교를 그리스도를 온전히 본받는 길로 묘사한다.'},
+  {y:107,t:'빌라델비아인들에게 보내는 편지',bg:'빌라델비아를 지나며 그 교회의 분열 소식을 접하고 썼다.',sum:'분파를 멀리하고 하나의 성찬과 하나의 감독 아래 모일 것을 촉구한다.'},
+  {y:107,t:'서머나인들에게 보내는 편지',bg:'순교 직전 머물렀던 서머나 교회에 감사와 권면을 전하며 썼다.',sum:'그리스도의 실제 육체적 부활을 부인하는 가현설을 반박하고 성찬의 실재성을 옹호한다.'},
+  {y:107,t:'폴리카르푸스에게 보내는 편지',bg:'서머나의 젊은 감독 폴리카르푸스 개인에게 목회적 조언을 남기고자 썼다.',sum:'감독으로서의 인내와 목양의 자세, 결혼과 노예 문제에 대한 실천적 권면을 담는다.'}],
+ inf:[]},
+{id:"polycarp",cat:"th",name:"폴리카르푸스",en:"Polycarp of Smyrna",b:69,d:155,approx:true,
+ desc:'서머나의 감독이자 사도 요한의 제자로 전해진다. 그의 순교 기록은 초대교회 순교 문학의 원형이 되었다.',
+ works:[{y:110,t:'빌립보인들에게 보낸 편지',bg:'빌립보 교회가 이그나티우스의 편지 사본을 요청하자 이를 보내며 함께 쓴 답신이다.',sum:'의와 인내로 사는 삶을 권면하며, 돈을 사랑하다 교회를 떠난 장로 발렌스의 사례를 다룬다.'}],
+ inf:["ignatius"]},
+{id:"justin",cat:"th",name:"유스티누스",en:"Justin Martyr",b:100,d:165,approx:true,
+ desc:'철학자의 외투를 입은 채 순교한 최초의 본격 변증가. 로고스 개념으로 기독교와 헬라 철학의 다리를 놓았다.',
+ works:[{y:155,t:'제1변증서',bg:'로마 황제 안토니누스 피우스에게 그리스도인 박해의 부당함을 알리고자 썼다.',sum:'그리스도인의 예배와 삶을 설명하며 로고스 개념으로 그리스도교와 헬라 철학의 접점을 논증한다.'},
+  {y:160,t:'트리포와의 대화',bg:'유대인 학자 트리포와 에베소에서 나눈 실제 또는 가상의 대화를 기록했다.',sum:'구약이 그리스도를 예표한다는 것을 성경 본문으로 논증하며 유대교와 기독교의 관계를 다룬다.'},
+  {y:161,t:'제2변증서',bg:'한 그리스도인 여성의 처형 사건을 계기로 원로원에 보낸 추가 항변서다.',sum:'부당한 재판 절차를 고발하며 그리스도인이 왜 스스로 죽음을 택하지 않는지 설명한다.'}],
+ inf:[]},
+{id:"irenaeus",cat:"th",name:"이레나이우스",en:"Irenaeus of Lyons",b:130,d:202,approx:true,
+ desc:'영지주의에 맞서 \'총괄갱신(recapitulatio)\' 구원론과 신앙의 규범을 세운 리옹의 감독.',
+ works:[{y:180,t:'이단 논박',bg:'영지주의자 발렌티누스파가 리옹 교회 신자들을 미혹하자 이에 맞서 다섯 권으로 썼다.',sum:'창조와 구원이 한 하나님의 일임을 밝히고, 그리스도가 아담의 실패를 되돌리는 \'총괄갱신\'을 이룬다고 논증한다.'},
+  {y:190,t:'사도적 설교의 논증',bg:'이단 논박보다 간결하게 신앙의 핵심을 정리해 달라는 요청으로 썼다.',sum:'구약 예언이 그리스도 안에서 성취되었음을 보여주는 신앙 교육용 요약서다.'}],
+ inf:["polycarp","justin"]},
+{id:"clement_alex",cat:"th",name:"알렉산드리아의 클레멘스",en:"Clement of Alexandria",b:150,d:215,approx:true,
+ desc:'헬라 교양과 신앙을 결합해 \'참된 그노시스\'를 추구한 알렉산드리아 학파의 문을 연 인물.',
+ works:[{y:195,t:'프로트렙티코스(권면)',bg:'알렉산드리아의 교리학교에서 헬라 지식인들을 그리스도교로 초청하고자 썼다.',sum:'이교의 신화와 제의를 비판하며 로고스이신 그리스도께로 돌아올 것을 설득력 있게 권한다.'},
+  {y:198,t:'파이다고고스(교사)',bg:'권면으로 회심한 이들을 위한 다음 단계의 훈육서로 기획됐다.',sum:'그리스도를 인격의 스승으로 제시하며 일상생활의 구체적 윤리 지침을 제공한다.'},
+  {y:200,t:'스트로마테이스(잡록)',bg:'헬라 철학에 정통한 지식인 신자들을 위해 더 깊은 신앙을 다루고자 썼다.',sum:'신앙과 지식(그노시스)의 관계를 논하며 참된 그리스도인 지성인의 모습을 그린다.'}],
+ inf:["justin"]},
+{id:"tertullian",cat:"th",name:"테르툴리아누스",en:"Tertullian",b:155,d:220,approx:true,
+ desc:'라틴 신학의 아버지. \'삼위일체(trinitas)\'라는 용어를 주조했고 날카로운 수사로 이단과 싸웠다.',
+ works:[{y:197,t:'변증서',bg:'북아프리카 카르타고에서 총독들에게 그리스도인 박해의 불합리함을 고발하고자 썼다.',sum:'그리스도인이 로마 사회에 위협이 아니라는 것을 논증하며 순교자의 피가 교회의 씨앗이라 선언한다.'},
+  {y:203,t:'이단 반박 규정론',bg:'여러 이단과의 논쟁에서 성경 해석 이전에 적용할 법적 원칙을 제시하고자 썼다.',sum:'이단은 애초에 사도적 전승의 \'소유권\'이 없으므로 성경으로 논쟁할 자격조차 없다고 주장한다.'},
+  {y:210,t:'영혼론',bg:'영혼의 기원과 본성에 관한 당대 철학적 견해들을 그리스도교 관점에서 정리하고자 썼다.',sum:'영혼이 육체와 함께 부모로부터 유전된다는 유전설을 옹호하며 원죄 이해의 토대를 놓는다.'},
+  {y:213,t:'프락세아스 반박',bg:'성부수난설을 주장한 프락세아스의 가르침이 로마 교회에 퍼지자 이를 반박하며 썼다.',sum:'\'삼위일체(trinitas)\' 용어를 처음 사용하며 한 본질 안의 세 위격 교리를 체계화한다.'}],
+ inf:["justin","irenaeus"]},
+{id:"origen",cat:"th",name:"오리게네스",en:"Origen",b:185,d:254,
+ desc:'최초의 조직신학적 시도와 방대한 성경 주석을 남긴 알렉산드리아의 천재. 후대 논쟁의 불씨이자 젖줄.',
+ works:[{y:220,t:'원리론(De Principiis)',bg:'알렉산드리아 교리학교 교사로서 신앙의 전 체계를 학문적으로 정리하고자 썼다.',sum:'하나님, 세계, 자유의지, 성경 해석 원리를 다룬 그리스도교 최초의 체계적 신학 저작이다.'},
+  {y:240,t:'육중역본(Hexapla)',bg:'구약 히브리어 본문과 여러 헬라어 역본 사이의 차이를 규명하고자 방대한 대조 작업을 벌였다.',sum:'히브리어 원문과 여섯 종의 헬라어 번역을 나란히 배열한 초기 본문비평 작업이다.'},
+  {y:248,t:'켈수스 반박',bg:'이교 철학자 켈수스가 쓴 그리스도교 비판서 『참된 말』에 답하고자 썼다.',sum:'그리스도교 신앙이 미신이 아니라 이성적으로 변호될 수 있음을 조목조목 논증한다.'}],
+ inf:["clement_alex"]},
+{id:"plotinus",cat:"ph",name:"플로티노스",en:"Plotinus",b:204,d:270,
+ desc:'신플라톤주의의 창시자. \'일자(一者)\'로부터의 유출 사상은 아우구스티누스와 기독교 신비신학에 깊이 스몄다.',
+ works:[{y:270,t:'엔네아데스',bg:'제자 포르피리오스가 스승의 강의 노트를 사후에 여섯 편씩 아홉 묶음으로 편집했다.',sum:'만물이 \'일자\'로부터 유출되어 다시 그리로 돌아간다는 신플라톤주의 형이상학을 전개한다.'}],
+ inf:[]},
+{id:"athanasius",cat:"th",name:"아타나시우스",en:"Athanasius",b:296,d:373,
+ desc:'니케아 신앙의 수호자. \'하나님이 사람이 되심은 사람이 하나님처럼 되게 하려 함\'이라는 성육신 신학의 기수.',
+ works:[{y:318,t:'성육신론',bg:'아리우스 논쟁이 본격화되기 전, 젊은 시절 이교와 유대교에 맞선 변증서의 후편으로 썼다.',sum:'인간이 죄로 부패해가는 것을 막기 위해 로고스가 인간이 되어 죽음을 이기셨다고 논증한다.'},
+  {y:339,t:'아리우스파 반박 연설',bg:'콘스탄티노플로의 유배와 복귀를 반복하며 아리우스파와의 오랜 신학 투쟁 중에 썼다.',sum:'성자가 성부와 동일본질(호모우시오스)임을 성경으로 논증하며 니케아 신앙을 방어한다.'},
+  {y:357,t:'안토니우스의 생애',bg:'이집트 사막의 은수자 안토니우스가 세상을 떠난 직후 그를 기리며 썼다.',sum:'세상을 등지고 사막에서 영적 싸움을 벌인 안토니우스의 생애를 그려 수도원 운동의 본보기를 제시한다.'},
+  {y:367,t:'부활절 서신(정경 목록)',bg:'해마다 부활절 날짜를 알리며 교회에 보내던 서신 중 하나로 썼다.',sum:'신약 27권을 오늘날과 동일하게 나열한 최초의 문헌으로, 정경의 경계를 확정하는 데 큰 영향을 주었다.'}],
+ inf:["origen","irenaeus"]},
+{id:"basil",cat:"th",name:"바실리우스",en:"Basil the Great",b:330,d:379,
+ desc:'카파도키아 세 교부의 맏형. 성령의 신성을 변호하고 수도 규칙과 사회적 디아코니아의 모범을 세웠다.',
+ works:[{y:365,t:'청년들에게',bg:'조카들에게 이교 고전 문학을 어떻게 대할지 조언하고자 썼다.',sum:'그리스 고전에서 유익한 것을 취하되 그리스도교 신앙의 잣대로 분별할 것을 권한다.'},
+  {y:375,t:'성령론',bg:'성령의 신성을 부인하는 이들에 맞서 친구 암필로키우스의 요청으로 썼다.',sum:'성경에 없는 표현이라도 신앙의 논리상 성령의 신성이 필연적임을 논증한다.'},
+  {y:378,t:'헥사메론(육일 창조 강해)',bg:'카이사레아 회중을 위해 창세기 1장 창조 기사를 며칠에 걸쳐 강해한 설교다.',sum:'창조 엿새 동안의 각 날을 자연과학적 관찰과 신앙적 경탄을 엮어 풀어낸다.'}],
+ inf:["origen","athanasius"]},
+{id:"gregory_naz",cat:"th",name:"나지안주스의 그레고리우스",en:"Gregory of Nazianzus",b:329,d:390,
+ desc:'\'신학자\'라는 칭호를 받은 설교자. 다섯 편의 신학적 연설로 삼위일체 교리의 언어를 벼렸다.',
+ works:[{y:380,t:'신학적 연설(다섯 편)',bg:'콘스탄티노플의 작은 아나스타시아 교회에서 아리우스파에 맞서 행한 강론이다.',sum:'삼위일체 교리를 정교하게 다듬어 \'신학자\'라는 칭호를 얻게 한 5편의 연설이다.'},
+  {y:390,t:'자서전적 시(De Vita Sua)',bg:'공직에서 물러난 뒤 자신의 생애와 콘스탄티노플에서의 고초를 돌아보며 썼다.',sum:'운문 형식으로 자신의 소명과 논쟁, 회한을 고백하는 독특한 자전적 작품이다.'}],
+ inf:["basil","origen"]},
+{id:"gregory_nyssa",cat:"th",name:"니사의 그레고리우스",en:"Gregory of Nyssa",b:335,d:395,
+ desc:'바실리우스의 동생. 무한하신 하나님을 향한 끝없는 전진(epektasis)의 신비신학을 펼쳤다.',
+ works:[{y:383,t:'대교리문답',bg:'세례 예비자를 가르치는 교리교사들을 위한 지침서로 썼다.',sum:'성육신, 삼위일체, 성례전을 이성적으로 설득력 있게 설명하는 교육용 신학서다.'},
+  {y:385,t:'영혼과 부활에 관하여',bg:'누이 마크리나의 임종 자리에서 나눈 대화를 바탕으로 기록했다.',sum:'플라톤의 『파이돈』을 본떠 영혼의 불멸과 부활 소망을 대화체로 논한다.'},
+  {y:390,t:'모세의 생애',bg:'말년에 영적 성숙을 구하는 이들을 위한 안내서로 썼다.',sum:'모세의 생애를 영혼이 하나님께로 나아가는 끝없는 전진(에펙타시스)의 알레고리로 풀어낸다.'}],
+ inf:["basil","origen","plotinus"]},
+{id:"chrysostom",cat:"th",name:"요한 크리소스토무스",en:"John Chrysostom",b:347,d:407,
+ desc:'\'황금의 입\'이라 불린 설교자. 본문에 충실한 강해설교와 사회 비판으로 콘스탄티노플을 흔들었다.',
+ works:[{y:390,t:'마태복음 강해',bg:'안디옥에서 사제로 있으며 회중에게 마태복음을 연속으로 강해한 설교 모음이다.',sum:'본문의 문자적 의미에 충실하면서도 부와 자선에 대한 사회적 책임을 강하게 촉구한다.'},
+  {y:391,t:'사제직론',bg:'친구 바실이 사제로 임명된 반면 자신은 피했던 일을 두고 대화체로 변론하며 썼다.',sum:'사제직의 막중한 책임과 영광을 논하며 설교자의 자질과 겸손을 강조한다.'},
+  {y:391,t:'로마서 강해',bg:'콘스탄티노플로 옮기기 전, 안디옥에서 로마서를 연속 강해한 설교집이다.',sum:'이신칭의와 그리스도인의 실천적 삶을 함께 강조하는 강해 설교 32편이다.'}],
+ inf:[]},
+{id:"jerome",cat:"th",name:"히에로니무스",en:"Jerome",b:347,d:420,
+ desc:'라틴어 성경 불가타의 번역자. 히브리어 원문으로 돌아간 학문적 엄밀성의 상징.',
+ works:[{y:393,t:'저명한 인물들',bg:'그리스도교 저술가들의 계보를 후대에 남기고자 짧은 전기 모음집으로 썼다.',sum:'135명의 그리스도교 저자와 그 저작을 소개하는 최초의 교회사적 인명사전이다.'},
+  {y:405,t:'불가타 성경 번역',bg:'교황 다마수스의 위임으로 시작해 베들레헴에서 20여 년에 걸쳐 완성했다.',sum:'히브리어·헬라어 원문에서 직접 라틴어로 옮긴 성경으로, 이후 천 년간 서방교회의 표준본이 되었다.'},
+  {y:410,t:'서신집',bg:'평생에 걸쳐 로마의 귀족 여성들, 성직자, 논쟁 상대들과 주고받은 편지를 모았다.',sum:'금욕적 삶, 성경 번역의 원칙, 당대 논쟁들에 대한 그의 날카로운 견해가 담겨 있다.'}],
+ inf:["origen"]},
+{id:"ambrose",cat:"th",name:"암브로시우스",en:"Ambrose of Milan",b:340,d:397,
+ desc:'밀라노의 감독. 설득력 있는 설교와 웅변으로 방황하던 아우구스티누스를 회심으로 이끌고 그에게 세례를 베풀었다.',
+ works:[{y:386,t:'성직자의 의무론',bg:'키케로의 『의무론』을 본떠 밀라노의 성직자들을 위한 윤리 지침서로 썼다.',sum:'성직자가 갖춰야 할 절제와 정의, 관대함을 그리스도교적으로 재해석해 제시한다.'},
+  {y:387,t:'믿음에 관하여',bg:'아리우스파를 신봉하던 황제 그라티아누스를 위해 정통 신앙을 설명하고자 썼다.',sum:'성자의 완전한 신성을 성경 본문으로 논증하며 아리우스주의를 반박한다.'},
+  {y:389,t:'헥사메론(육일 창조 강해)',bg:'바실리우스의 같은 제목 강해를 참조해 밀라노 회중에게 전한 설교다.',sum:'창조의 엿새를 자연 관찰과 도덕적 교훈을 엮어 강해한다.'}],
+ inf:["origen","basil"]},
+{id:"augustine",cat:"th",name:"아우구스티누스",en:"Augustine of Hippo",b:354,d:430,
+ desc:'서방 신학 전체의 저수지. 은총론·원죄론·역사신학의 원천이며, 종교개혁자들과 근대 철학자들이 거듭 길어 올린 우물.',
+ works:[{y:395,t:'자유의지론',bg:'악의 기원에 대한 마니교의 이원론적 설명에 맞서 논쟁하며 썼다.',sum:'악은 실체가 아니라 선의 결핍이며, 인간의 자유의지 남용에서 비롯됨을 논증한다.'},
+  {y:397,t:'고백록',bg:'회심 이후 주교가 된 지 얼마 안 되어, 자신의 방황과 은총의 여정을 하나님께 아뢰는 형식으로 썼다.',sum:'방탕한 청년기부터 마니교 편력, 밀라노에서의 회심에 이르는 영혼의 여정을 고백한다.'},
+  {y:397,t:'그리스도교 교양',bg:'성경을 올바로 해석하고 가르치는 방법을 사제들에게 안내하고자 썼다.',sum:'성경 해석의 원리와 설교자의 수사학적 기술을 함께 다루는 실천신학 지침서다.'},
+  {y:415,t:'펠라기우스 반박 논고',bg:'인간의 자연적 능력만으로 구원에 이를 수 있다는 펠라기우스의 주장에 맞서 썼다.',sum:'인간의 전적 타락과 은총의 절대적 필요성을 논증하며 서방 은총론의 뼈대를 세운다.'},
+  {y:417,t:'삼위일체론',bg:'20년에 걸쳐 집필하며 삼위일체를 이성으로 이해하려는 시도를 정교하게 다듬었다.',sum:'인간 정신의 기억·지성·의지 구조에서 삼위일체의 유비를 찾아 논증한다.'},
+  {y:426,t:'신국론',bg:'410년 로마가 알라리크에게 함락되자, 이교도들이 그리스도교를 탓하는 것에 답하고자 썼다.',sum:'지상의 나라와 하나님의 나라를 대비시켜 역사를 신학적으로 해석하는 방대한 저작이다.'}],
+ inf:["plotinus","ambrose","tertullian"]},
+{id:"boethius",cat:"ph",name:"보에티우스",en:"Boethius",b:477,d:524,
+ desc:'감옥에서 『철학의 위안』을 쓴 \'최후의 로마인, 최초의 스콜라주의자\'. 아리스토텔레스 논리학을 중세에 전달했다.',
+ works:[{y:520,t:'삼위일체론(신학소품집)',bg:'철학자로서의 명성과 별개로, 신학 논쟁에도 아리스토텔레스 논리학을 적용해 보고자 썼다.',sum:'논리학적 개념 구분을 통해 삼위일체 교리를 정밀하게 분석한 짧은 신학 논고다.'},
+  {y:524,t:'철학의 위안',bg:'반역죄 누명을 쓰고 처형을 기다리던 감옥에서 마지막으로 썼다.',sum:'철학의 여인이 나타나 운명의 수레바퀴와 참된 행복, 섭리와 자유의지를 위로하듯 논한다.'}],
+ inf:["plotinus","augustine"]},
+{id:"john_damascus",cat:"th",name:"다마스쿠스의 요한",en:"John of Damascus",b:675,d:749,
+ desc:'동방 교부 신학의 종합자. 성화상 논쟁에서 성육신에 근거한 이미지 신학을 변호했다.',
+ works:[{y:730,t:'성화상 옹호 논설',bg:'비잔티움 황제의 성화상 파괴 정책에 맞서 이슬람 지배하의 안전한 위치에서 썼다.',sum:'성육신하신 그리스도를 형상화하는 것이 우상숭배가 아니라 정당하다고 변호한다.'},
+  {y:743,t:'정통 신앙 강해',bg:'방대한 저서 『지식의 샘』의 세 번째 부분으로, 동방교회 신학을 집대성하고자 썼다.',sum:'교부들의 가르침을 체계적으로 정리한 동방정교회 최초의 조직신학서다.'}],
+ inf:["gregory_naz","basil"]},
+{id:"anselm",cat:"th",name:"안셀무스",en:"Anselm of Canterbury",b:1033,d:1109,
+ desc:'\'이해를 추구하는 신앙(fides quaerens intellectum)\'. 존재론적 신 존재 증명과 만족설 속죄론의 설계자.',
+ works:[{y:1076,t:'모놀로기온',bg:'동료 수사들의 요청으로 성경을 인용하지 않고 이성만으로 신학을 전개해 보고자 썼다.',sum:'선한 것들의 위계에서 최고선인 하나님의 존재로 나아가는 이성적 논증을 시도한다.'},
+  {y:1078,t:'프로슬로기온',bg:'기도하며 하나님의 존재를 증명할 단 하나의 논증을 찾다가 밤중에 깨달음을 얻어 썼다.',sum:'\'그보다 더 큰 것을 생각할 수 없는 존재\'라는 개념에서 신 존재를 이끌어내는 존재론적 논증을 편다.'},
+  {y:1098,t:'왜 하나님은 인간이 되셨는가',bg:'성육신의 필연성을 이성으로 설명해 달라는 요청에 답하며 대화체로 썼다.',sum:'인간의 죄가 무한한 하나님께 대한 모욕이므로 신인(神人)만이 배상할 수 있다는 만족설을 제시한다.'}],
+ inf:["augustine"]},
+{id:"abelard",cat:"ph",name:"아벨라르두스",en:"Peter Abelard",b:1079,d:1142,
+ desc:'변증법의 명수이자 논쟁가. 『긍정과 부정』의 방법론으로 스콜라 신학의 문법을 만들었다.',
+ works:[{y:1121,t:'긍정과 부정(Sic et Non)',bg:'교부들의 권위 있는 문헌들이 서로 모순돼 보이는 문제를 학생들과 씨름하며 정리했다.',sum:'같은 주제에 대한 상반된 교부 인용문을 나란히 배열해 변증법적 해결을 훈련시킨다.'},
+  {y:1132,t:'나의 불행 이야기',bg:'엘로이즈와의 비극적 사랑과 거세, 이단 시비를 겪은 후 한 친구를 위로하며 썼다.',sum:'자신의 파란만장한 생애를 고백하며 세상의 시기와 자신의 오만을 함께 성찰한다.'},
+  {y:1138,t:'윤리학(너 자신을 알라)',bg:'죄의 본질을 두고 벌어진 신학적 논쟁 속에서 자신의 입장을 정리하고자 썼다.',sum:'죄는 행위 자체가 아니라 하나님의 뜻을 거스르려는 의도에 있다는 내면 중심의 윤리를 편다.'}],
+ inf:["boethius","anselm"]},
+{id:"bernard",cat:"th",name:"클레르보의 베르나르두스",en:"Bernard of Clairvaux",b:1090,d:1153,
+ desc:'사랑의 신비신학자. 아가서 설교로 그리스도와의 연합을 노래했고, 아벨라르두스의 합리주의와 맞섰다.',
+ works:[{y:1124,t:'겸손과 교만의 단계론',bg:'베네딕도 규칙서의 겸손 12단계를 젊은 수사들에게 강의하며 정리했다.',sum:'교만이 어떻게 단계적으로 깊어지는지 분석하며 겸손의 길을 역으로 제시한다.'},
+  {y:1128,t:'하나님 사랑에 관하여',bg:'수도원 영성의 핵심을 묻는 한 추기경의 질문에 답하며 썼다.',sum:'자기를 위한 사랑에서 하나님만을 위한 사랑으로 나아가는 네 단계를 제시한다.'},
+  {y:1135,t:'아가서 설교',bg:'클레르보 수도원 수사들을 위해 18년에 걸쳐 아가서를 강해하며 남긴 설교다.',sum:'신랑과 신부의 사랑을 그리스도와 영혼의 신비적 연합에 대한 알레고리로 풀어낸다.'}],
+ inf:["augustine",["abelard",'논쟁 상대']]},
+{id:"lombard",cat:"th",name:"페트루스 롬바르두스",en:"Peter Lombard",b:1096,d:1160,
+ desc:'『명제집』으로 중세 신학 교육의 표준 교과서를 쓴 인물. 이후 400년간 모든 신학자가 이 책의 주석가였다.',
+ works:[{y:1150,t:'명제집(Sententiae)',bg:'파리 노트르담 학교에서 신학을 가르치며 교부들의 견해를 체계적으로 정리했다.',sum:'삼위일체·창조·구원·성례를 네 권으로 나눠 정리해 이후 400년간 신학 교재로 쓰였다.'}],
+ inf:["abelard","augustine"]},
+{id:"avicenna",cat:"ph",name:"이븐 시나(아비센나)",en:"Avicenna",b:980,d:1037,
+ desc:'이슬람 철학의 거봉. 존재와 본질의 구분으로 아퀴나스의 형이상학에 결정적 재료를 제공했다.',
+ works:[{y:1025,t:'의학정전',bg:'당대까지의 그리스·아랍 의학 지식을 집대성하고자 저술했다.',sum:'이후 수백 년간 유럽 대학의 표준 의학 교과서로 쓰인 임상 의학 백과전서다.'},
+  {y:1027,t:'치유의 서',bg:'논리학·자연학·형이상학·수학을 아우르는 백과사전적 저작으로 기획했다.',sum:'존재와 본질을 구분하고 필연적 존재로서의 신을 논증하는 방대한 철학 체계서다.'}],
+ inf:[]},
+{id:"averroes",cat:"ph",name:"이븐 루시드(아베로에스)",en:"Averroes",b:1126,d:1198,
+ desc:'\'주석가\'라는 별명으로 불린 아리스토텔레스의 최고 해설자. 라틴 서방의 아리스토텔레스 수용을 촉발했다.',
+ works:[{y:1180,t:'아리스토텔레스 대주석',bg:'코르도바의 재판관으로 봉직하며 칼리프의 후원 아래 아리스토텔레스 전집을 주해했다.',sum:'본문을 한 줄씩 상세히 풀이해 라틴 서방에 \'주석가\'로 알려지게 한 방대한 해설서다.'},
+  {y:1180,t:'모순의 모순',bg:'철학을 비판한 알가잘리의 『철학자들의 모순』에 조목조목 반박하며 썼다.',sum:'이성과 신앙이 궁극적으로 충돌하지 않는다며 철학의 정당성을 옹호한다.'}],
+ inf:["avicenna"]},
+{id:"maimonides",cat:"ph",name:"마이모니데스",en:"Maimonides",b:1138,d:1204,
+ desc:'유대 철학의 정점. 부정신학의 방법으로 신앙과 이성의 조화를 모색했고 아퀴나스가 즐겨 인용했다.',
+ works:[{y:1180,t:'미쉬네 토라',bg:'방대하고 흩어진 유대 율법 전통을 후학이 쉽게 참고할 수 있도록 체계화했다.',sum:'탈무드 전체를 주제별로 재구성한 유대 율법 대전이다.'},
+  {y:1190,t:'방황하는 자들을 위한 안내서',bg:'철학과 율법 사이에서 혼란을 겪는 제자를 위해 아랍어로 썼다.',sum:'성경의 의인화된 신 표현을 철학적으로 재해석하며 이성과 계시의 조화를 모색한다.'}],
+ inf:["avicenna"]},
+{id:"bonaventure",cat:"th",name:"보나벤투라",en:"Bonaventure",b:1221,d:1274,
+ desc:'프란치스코회의 신학자. 지성의 사다리를 올라 하나님께 이르는 아우구스티누스적 신비의 길을 그렸다.',
+ works:[{y:1259,t:'하나님께 이르는 정신의 여정',bg:'아시시의 라베르나 산에서 프란치스코의 환상을 묵상하다 영감을 얻어 썼다.',sum:'피조물의 흔적에서 시작해 영혼 안의 하나님 형상을 거쳐 신비적 합일에 이르는 단계를 그린다.'},
+  {y:1260,t:'삼중의 길',bg:'수도자들의 영성 훈련을 돕기 위한 실천적 안내서로 썼다.',sum:'정화·조명·합일의 세 단계로 이어지는 그리스도교 영성의 길을 제시한다.'}],
+ inf:["augustine","bernard"]},
+{id:"aquinas",cat:"th",name:"토마스 아퀴나스",en:"Thomas Aquinas",b:1225,d:1274,
+ desc:'은총은 자연을 파괴하지 않고 완성한다. 아리스토텔레스와 아우구스티누스를 종합한 스콜라 신학의 대성당.',
+ works:[{y:1264,t:'대이교도대전',bg:'이슬람 지역 선교사들이 이성으로 신앙을 변증할 수 있도록 돕고자 썼다.',sum:'자연이성만으로 도달 가능한 신학 진리와 계시로만 알 수 있는 진리를 구분해 논증한다.'},
+  {y:1265,t:'신학요강',bg:'신학대전보다 짧고 쉬운 신앙·소망·사랑 중심의 요약본으로 기획했다.',sum:'믿음·소망·사랑의 구조로 신학의 핵심을 간명하게 정리한 입문서다.'},
+  {y:1270,t:'자유토론집',bg:'파리대학 정기 토론회에서 학생과 동료들이 던진 질문에 답하며 기록했다.',sum:'악, 영혼, 천사 등 다양한 주제에 대한 즉흥적 신학 논쟁을 담고 있다.'},
+  {y:1274,t:'신학대전(미완)',bg:'신학생들을 위한 체계적 교재로 기획했으나 신비 체험 후 미완으로 남겼다.',sum:'신, 인간, 그리스도를 축으로 스콜라 신학 전체를 문답 형식으로 종합한 대작이다.'}],
+ inf:["augustine","lombard","averroes","maimonides","boethius"]},
+{id:"eckhart",cat:"th",name:"마이스터 에크하르트",en:"Meister Eckhart",b:1260,d:1328,
+ desc:'영혼의 근저에서 하나님의 탄생을 말한 독일 신비주의의 봉우리. 근대 철학과 심리학까지 긴 그림자를 드리웠다.',
+ works:[{y:1303,t:'파리 논쟁집',bg:'파리대학에서 두 차례 초빙 교수로 있으며 벌인 학술 토론을 정리했다.',sum:'존재와 지성 중 무엇이 하나님 안에서 우선하는지를 둘러싼 스콜라적 논쟁을 다룬다.'},
+  {y:1310,t:'독일어 설교집',bg:'평신도와 수녀들을 위해 라틴어가 아닌 독일어로 직접 설교하며 남겼다.',sum:'영혼의 근저에서 하나님이 태어나신다는 신비적 합일을 역설적 언어로 선포한다.'}],
+ inf:["aquinas","gregory_nyssa"]},
+{id:"scotus",cat:"ph",name:"둔스 스코투스",en:"Duns Scotus",b:1266,d:1308,
+ desc:'\'정묘한 박사\'. 의지의 우위와 존재의 일의성 개념으로 토마스주의와 다른 길을 열었다.',
+ works:[{y:1300,t:'오르디나티오',bg:'옥스퍼드에서의 강의 노트를 스스로 개정해 정본으로 남기고자 했다.',sum:'존재의 일의성과 개별화의 원리(이것임, haecceitas)를 정교하게 논증한다.'}],
+ inf:["anselm",["aquinas",'비판적 수용']]},
+{id:"ockham",cat:"ph",name:"오컴의 윌리엄",en:"William of Ockham",b:1287,d:1347,
+ desc:'\'오컴의 면도날\'로 보편 실재론을 잘라낸 유명론자. 신앙과 이성의 분리는 루터에게로 흘러갔다.',
+ works:[{y:1323,t:'논리학 대전',bg:'프란치스코회 신학교에서 논리학을 가르치며 그 체계를 집대성했다.',sum:'보편은 실재가 아니라 정신의 개념일 뿐이라는 유명론적 논리학을 전개한다.'},
+  {y:1339,t:'대화편(Dialogus)',bg:'교황 요한 22세와의 갈등으로 파문된 후 정치적 망명 중에 썼다.',sum:'교황의 세속 권력 남용을 비판하며 교회와 국가 권력의 한계를 논한다.'}],
+ inf:["scotus"]},
+{id:"wycliffe",cat:"th",name:"존 위클리프",en:"John Wycliffe",b:1328,d:1384,
+ desc:'\'종교개혁의 새벽별\'. 성경의 권위를 교회 위에 두고 영어 성경 번역 운동을 일으켰다.',
+ works:[{y:1376,t:'관할권론(De Civili Dominio)',bg:'부패한 성직자들의 세속 재산 소유를 비판하며 옥스퍼드에서 강의한 내용이다.',sum:'은총 안에 있지 않은 자는 참된 소유권을 가질 수 없다는 급진적 주장을 편다.'},
+  {y:1378,t:'성경의 진리에 관하여',bg:'교회의 권위 남용에 맞서 성경의 최종 권위를 옹호하고자 썼다.',sum:'성경이 교회의 전통보다 우선하는 신앙의 유일한 척도임을 논증한다.'}],
+ inf:["augustine","ockham"]},
+{id:"hus",cat:"th",name:"얀 후스",en:"Jan Hus",b:1372,d:1415,
+ desc:'보헤미아의 개혁자. 콘스탄츠 공의회에서 화형당했으나 그의 불꽃은 백 년 뒤 루터에게 옮겨붙었다.',
+ works:[{y:1413,t:'교회론(De Ecclesia)',bg:'위클리프의 사상에 영향받아 프라하에서 교회 개혁을 주장하다 파문 위기 속에 썼다.',sum:'참교회는 예정된 신자들의 모임이며 부패한 교황도 오류를 범할 수 있다고 논증한다.'}],
+ inf:["wycliffe"]},
+{id:"erasmus",cat:"ph",name:"에라스무스",en:"Erasmus",b:1466,d:1536,
+ desc:'북유럽 인문주의의 왕. 헬라어 신약 편집으로 \'원천으로(ad fontes)\'의 길을 닦아 종교개혁의 알을 낳았다.',
+ works:[{y:1511,t:'우신예찬',bg:'토마스 모어의 집에 머물며 며칠 만에 재치 있게 써 내려갔다.',sum:'어리석음의 여신이 스스로를 찬양하는 풍자를 통해 성직자와 학자들의 위선을 꼬집는다.'},
+  {y:1516,t:'헬라어 신약성경',bg:'라틴어 불가타의 오류를 바로잡고자 헬라어 사본을 대조해 편집했다.',sum:'인쇄된 최초의 헬라어 신약성경으로, 종교개혁자들의 성경 번역 저본이 되었다.'},
+  {y:1524,t:'자유의지론',bg:'루터의 은총론에 학문적으로 반론을 제기하고자 신중히 준비해 썼다.',sum:'인간에게 구원에 협력할 최소한의 자유의지가 남아 있다고 주장해 루터와 논쟁을 벌인다.'}],
+ inf:[]},
+{id:"luther",cat:"th",name:"마르틴 루터",en:"Martin Luther",b:1483,d:1546,
+ desc:'이신칭의의 재발견으로 중세의 문을 닫고 근대의 문을 연 종교개혁자. 십자가 신학과 만인제사장론의 원천.',
+ works:[{y:1517,t:'95개조 논제',bg:'면죄부 판매의 폐해에 항의하며 비텐베르크 성교회 문에 게시했다고 전해진다.',sum:'참된 회개와 면죄부의 한계를 조목조목 논하며 종교개혁의 도화선이 되었다.'},
+  {y:1520,t:'독일 크리스천 귀족에게 고함',bg:'교황청 개혁이 요원해 보이자 세속 군주들에게 직접 호소하며 썼다.',sum:'만인제사장설을 내세워 성직자와 평신도의 신분적 구분을 허문다.'},
+  {y:1520,t:'교회의 바벨론 유수',bg:'성례전 신학의 오류를 근본적으로 파헤치고자 라틴어로 써서 신학자들을 겨냥했다.',sum:'일곱 성례 중 세례와 성찬만이 성경적 근거가 있다고 주장하며 로마 성례론을 비판한다.'},
+  {y:1522,t:'독일어 성경(신약)',bg:'바르트부르크 성에 은신하던 중 단 11주 만에 번역을 마쳤다.',sum:'평범한 독일인의 언어로 신약성경을 옮겨 근대 독일어 형성에도 큰 영향을 미쳤다.'},
+  {y:1525,t:'노예의지론',bg:'에라스무스의 『자유의지론』에 정면으로 반박하며 신학적 결별을 선언한 저작이다.',sum:'인간 의지는 죄에 속박되어 있어 오직 은총만이 구원한다는 이신칭의의 근거를 세운다.'},
+  {y:1529,t:'대교리문답',bg:'목회 시찰 중 목회자들의 신앙 지식이 형편없음에 충격받아 저술했다.',sum:'십계명, 사도신경, 주기도문, 성례를 성직자가 가르칠 수 있도록 상세히 풀이한다.'}],
+ inf:["augustine","ockham","hus",["erasmus",'결별(자유의지 논쟁)']]},
+{id:"zwingli",cat:"th",name:"울리히 츠빙글리",en:"Huldrych Zwingli",b:1484,d:1531,
+ desc:'취리히의 개혁자. 성경 연속 강해로 개혁을 이끌었고 성찬론에서 루터와 갈라섰다.',
+ works:[{y:1523,t:'67개 논제',bg:'취리히 시의회 앞에서 벌어진 공개 토론을 위해 준비했다.',sum:'성경만이 신앙과 삶의 유일한 권위라 선언하며 교황권과 미사를 비판한다.'},
+  {y:1525,t:'참 종교와 거짓 종교 주해',bg:'취리히 개혁을 체계적으로 설명해 유럽 각지에 알리고자 썼다.',sum:'신앙의 대상은 오직 하나님뿐이며 성찬은 그리스도를 상징적으로 기념하는 예식이라 주장한다.'}],
+ inf:["erasmus",["luther",'성찬 논쟁']]},
+{id:"melanchthon",cat:"th",name:"필리프 멜란히톤",en:"Philip Melanchthon",b:1497,d:1560,
+ desc:'\'독일의 교사\'. 최초의 개신교 조직신학 『신학총론』과 아우크스부르크 신앙고백의 집필자.',
+ works:[{y:1521,t:'신학총론(Loci Communes)',bg:'루터의 로마서 강의를 곁에서 도우며 신학 요점을 체계적으로 정리했다.',sum:'개신교 최초의 조직신학서로, 죄·율법·복음·칭의를 주제별로 다룬다.'},
+  {y:1530,t:'아우크스부르크 신앙고백',bg:'황제 카를 5세 앞에서 루터파의 입장을 공식적으로 진술하고자 작성했다.',sum:'루터파의 핵심 교리를 온건한 어조로 정리해 화해를 모색한 신앙고백서다.'},
+  {y:1531,t:'아우크스부르크 신앙고백 변증서',bg:'로마 가톨릭 신학자들이 신앙고백을 반박하자 이에 답하며 썼다.',sum:'이신칭의 교리를 성경과 교부 인용으로 상세히 변호한다.'}],
+ inf:["luther","erasmus"]},
+{id:"calvin",cat:"th",name:"장 칼뱅",en:"John Calvin",b:1509,d:1564,
+ desc:'하나님의 주권과 성경의 권위 위에 개혁신학의 체계를 세운 제네바의 개혁자. 장로교 전통의 아버지.',
+ works:[{y:1536,t:'기독교강요(초판)',bg:'프랑스에서 박해받는 개신교인들을 변호하고자 프랑수아 1세에게 헌정하며 썼다.',sum:'개혁신앙의 핵심을 간결하게 정리한 첫 판으로, 이후 평생에 걸쳐 계속 증보된다.'},
+  {y:1540,t:'로마서 주석',bg:'제네바에서의 첫 목회 실패 후 스트라스부르에 머물며 저술한 첫 주석서다.',sum:'간결하고 명료한 문체로 로마서 본문을 해설해 이후 성경 주석의 모범이 되었다.'},
+  {y:1541,t:'제네바 교회 헌법',bg:'제네바로 복귀한 뒤 교회 질서를 정비하고자 시의회와 함께 작성했다.',sum:'목사·교사·장로·집사의 네 직분 체제를 규정해 장로교 정치 체계의 모체가 되었다.'},
+  {y:1557,t:'시편 주석',bg:'자신의 파란만장한 목회 여정을 다윗의 생애에 견주며 서문에 고백을 남겼다.',sum:'시편 저자의 신앙 감정에 깊이 공감하며 목회적 통찰을 곁들여 해설한다.'},
+  {y:1559,t:'기독교강요(최종판)',bg:'23년간 판을 거듭하며 다듬어 마침내 네 권 체제로 완성했다.',sum:'성경론, 삼위일체론, 구원론, 교회론을 아우르는 개혁신학의 정점을 이루는 저작이다.'}],
+ inf:["luther","augustine","erasmus"]},
+{id:"knox",cat:"th",name:"존 녹스",en:"John Knox",b:1514,d:1572,
+ desc:'스코틀랜드 장로교회의 창설자. 제네바에서 칼뱅에게 배워 조국의 종교개혁을 완수했다.',
+ works:[{y:1558,t:'여성의 괴이한 통치에 대한 첫 나팔소리',bg:'가톨릭 여왕들의 통치 아래 박해받던 망명 중 격정적으로 썼다.',sum:'여성 군주의 통치를 자연 질서에 어긋난다고 비판해 큰 정치적 논란을 일으켰다.'},
+  {y:1560,t:'스코틀랜드 신앙고백',bg:'스코틀랜드 의회의 위임을 받아 동료 목회자들과 함께 작성했다.',sum:'칼뱅주의 신앙을 스코틀랜드 국가교회의 공식 교리로 확립한 문서다.'}],
+ inf:["calvin"]},
+{id:"arminius",cat:"th",name:"야코부스 아르미니우스",en:"Jacobus Arminius",b:1560,d:1609,
+ desc:'예정론 논쟁의 진원지. 그의 신학은 도르트 회의를 촉발했고 훗날 웨슬리에게 이어졌다.',
+ works:[{y:1608,t:'선언문(Declaration of Sentiments)',bg:'엄격한 예정론에 의문을 제기했다는 이유로 네덜란드 의회에 소환되어 해명하며 썼다.',sum:'하나님의 예지에 근거한 조건적 선택을 주장해 이후 도르트 회의 논쟁을 촉발한다.'}],
+ inf:[["calvin",'비판적 수용']]},
+{id:"descartes",cat:"ph",name:"르네 데카르트",en:"René Descartes",b:1596,d:1650,
+ desc:'\'나는 생각한다, 고로 존재한다.\' 방법적 회의로 근대 철학의 아침을 연 인물. 코기토의 뿌리엔 아우구스티누스가 있다.',
+ works:[{y:1637,t:'방법서설',bg:'학문의 확실한 토대를 찾고자 스스로 겪은 회의의 여정을 프랑스어로 대중에게 공개했다.',sum:'모든 것을 의심한 끝에 \'생각하는 나\'의 존재만은 의심할 수 없다는 코기토에 이른다.'},
+  {y:1641,t:'성찰',bg:'소르본 신학자들의 검토를 받고자 라틴어로 정교하게 다듬어 썼다.',sum:'여섯 개의 성찰을 통해 신 존재 증명과 정신·물체의 이원론을 체계적으로 전개한다.'},
+  {y:1644,t:'철학의 원리',bg:'대학에서 교재로 쓰일 수 있도록 자신의 철학 체계를 조목조목 정리했다.',sum:'형이상학에서 자연학까지 자신의 철학 전체를 명제 형식으로 요약한다.'}],
+ inf:["augustine","anselm"]},
+{id:"pascal",cat:"ph",name:"블레즈 파스칼",en:"Blaise Pascal",b:1623,d:1662,
+ desc:'\'철학자의 신이 아니라 아브라함과 이삭과 야곱의 하나님.\' 이성의 한계와 마음의 논리를 꿰뚫은 신앙의 사상가.',
+ works:[{y:1657,t:'시골 친구에게 보내는 편지',bg:'얀센주의자 친구 아르노가 소르본에서 단죄되자 예수회의 도덕신학을 비판하며 익명으로 썼다.',sum:'예수회의 궤변적 윤리를 신랄하게 풍자한 18통의 편지로 프랑스 산문의 걸작으로 꼽힌다.'},
+  {y:1670,t:'팡세(사후 출간)',bg:'그리스도교 변증서를 구상하며 남긴 단상들을 사후에 편집자들이 모아 펴냈다.',sum:'인간의 비참함과 위대함을 대비시키며 \'내기 논증\'으로 신앙을 향한 결단을 촉구한다.'}],
+ inf:["augustine",["descartes",'비판']]},
+{id:"spinoza",cat:"ph",name:"바뤼흐 스피노자",en:"Baruch Spinoza",b:1632,d:1677,
+ desc:'\'신 즉 자연.\' 기하학적 방법으로 쓴 『에티카』와 최초의 본격 성서비평으로 근대 사상을 뒤흔들었다.',
+ works:[{y:1670,t:'신학정치론',bg:'성경을 비판적으로 연구하며 사상과 표현의 자유를 옹호하고자 익명으로 출간했다.',sum:'성경을 역사적 문헌으로 분석하며 종교와 국가 권력의 분리를 주장한다.'},
+  {y:1677,t:'에티카(사후 출간)',bg:'평생에 걸쳐 다듬었으나 논란을 우려해 생전에는 출간하지 못했다.',sum:'기하학적 증명 방식으로 신을 곧 자연이라 규정하고 정념으로부터의 자유를 논한다.'}],
+ inf:["descartes","maimonides"]},
+{id:"locke",cat:"ph",name:"존 로크",en:"John Locke",b:1632,d:1704,
+ desc:'경험론과 관용론의 아버지. 그의 인식론은 에드워즈에게, 정치사상은 근대 민주주의에 흘러들었다.',
+ works:[{y:1689,t:'인간지성론',bg:'20년에 걸친 사색 끝에 인간 지식의 근원과 한계를 규명하고자 완성했다.',sum:'본유관념을 부정하고 모든 지식이 경험에서 비롯된다는 백지설을 논증한다.'},
+  {y:1689,t:'관용에 관한 편지',bg:'명예혁명 직후 종교적 관용의 필요성을 절감하며 네덜란드 망명 중 라틴어로 썼다.',sum:'국가와 교회의 역할을 구분하며 신앙의 강요는 정당화될 수 없다고 주장한다.'},
+  {y:1689,t:'통치론',bg:'절대왕정을 옹호하는 필머의 이론에 반박하며 명예혁명을 정당화하고자 썼다.',sum:'자연권과 사회계약에 기초한 제한 정부론을 전개해 근대 민주주의 사상에 영향을 준다.'}],
+ inf:[["descartes",'비판적 수용']]},
+{id:"leibniz",cat:"ph",name:"고트프리트 라이프니츠",en:"Gottfried W. Leibniz",b:1646,d:1716,
+ desc:'\'가능한 세계 중 최선의 세계.\' 변신론이라는 말을 만든 낙관주의 형이상학자이자 만능 천재.',
+ works:[{y:1710,t:'변신론',bg:'악의 존재가 하나님의 선하심과 양립할 수 있는지를 묻는 왕비를 위해 썼다.',sum:'하나님이 가능한 모든 세계 중 최선의 세계를 창조하셨다는 낙관주의 형이상학을 편다.'},
+  {y:1714,t:'단자론',bg:'자신의 형이상학 체계를 말년에 간결하게 압축해 정리했다.',sum:'세계가 창문 없는 단순 실체인 단자들의 예정조화로 이루어진다고 논증한다.'}],
+ inf:["descartes","spinoza"]},
+{id:"hume",cat:"ph",name:"데이비드 흄",en:"David Hume",b:1711,d:1776,
+ desc:'인과와 기적에 대한 회의로 \'칸트를 독단의 잠에서 깨운\' 스코틀랜드의 회의주의자.',
+ works:[{y:1739,t:'인간 본성론',bg:'20대 초반, 학계의 반응에도 개의치 않고 야심 차게 완성한 첫 저작이다.',sum:'인과관계가 필연적 법칙이 아니라 반복된 경험에서 비롯된 습관에 불과하다고 주장한다.'},
+  {y:1748,t:'인간 오성에 관한 탐구',bg:'난해했던 『인간 본성론』을 더 널리 읽히도록 쉽게 다시 쓴 책이다.',sum:'기적의 신빙성에 대한 유명한 논증을 포함해 경험론적 인식론을 대중적으로 풀어낸다.'},
+  {y:1779,t:'자연종교에 관한 대화(사후)',bg:'논쟁적 내용을 우려해 출간을 미루다 사후에야 세상에 나왔다.',sum:'세 화자의 대화를 통해 설계 논증 등 자연신학의 논거들을 회의적으로 검토한다.'}],
+ inf:["locke"]},
+{id:"edwards",cat:"th",name:"조나단 에드워즈",en:"Jonathan Edwards",b:1703,d:1758,
+ desc:'미국 대각성 운동의 신학자. 칼뱅주의와 로크의 인식론을 결합해 신앙 감정의 신학을 세웠다.',
+ works:[{y:1746,t:'신앙감정론',bg:'대각성 운동 이후 나타난 열광적 현상들을 신중히 분별하고자 썼다.',sum:'참된 신앙은 거룩한 감정에서 우러나오되 그 열매인 실천으로 검증된다고 논증한다.'},
+  {y:1754,t:'의지의 자유',bg:'알미니안주의의 자유의지론에 철학적으로 반박하고자 정교하게 논증했다.',sum:'의지는 언제나 가장 강한 동기를 따르므로 도덕적 필연성과 책임이 양립한다고 주장한다.'},
+  {y:1758,t:'원죄론',bg:'세상을 떠나기 직전 완성한 마지막 주요 저작이다.',sum:'인류가 아담과 하나로 연합되어 있다는 신학적 근거로 원죄 교리를 변호한다.'},
+  {y:1765,t:'진정한 미덕의 본질(유고)',bg:'사후 출간된 원고로, 윤리학의 근본 문제를 다뤘다.',sum:'참된 덕은 존재 전체를 향한 사랑, 곧 하나님을 향한 사랑에서 비롯된다고 논한다.'}],
+ inf:["calvin","locke"]},
+{id:"wesley",cat:"th",name:"존 웨슬리",en:"John Wesley",b:1703,d:1791,
+ desc:'\'세계는 나의 교구.\' 감리교 운동의 창시자로 성화의 은총과 사회적 성결을 강조했다.',
+ works:[{y:1746,t:'표준설교집',bg:'감리교 순회 설교자들의 교리적 기준으로 삼고자 자신의 설교를 정리했다.',sum:'오직 은총, 믿음으로 인한 칭의, 성화의 길을 실천적으로 설명한다.'},
+  {y:1755,t:'신약성경주해',bg:'평신도 설교자들이 참고할 성경 해설서가 필요해 저술했다.',sum:'간결한 구절 해설로 감리교 신자들의 성경 이해를 도운 대중적 주석서다.'},
+  {y:1766,t:'그리스도인의 완전',bg:'성화 교리를 둘러싼 오해와 논쟁에 답하고자 여러 글을 묶어 펴냈다.',sum:'이생에서도 온전한 사랑에 이를 수 있다는 완전 성화 교리를 변호한다.'}],
+ inf:["arminius"]},
+{id:"kant",cat:"ph",name:"임마누엘 칸트",en:"Immanuel Kant",b:1724,d:1804,
+ desc:'인식의 코페르니쿠스적 전환. 신을 지식의 대상에서 실천이성의 요청으로 옮겨 이후 모든 신학의 조건을 바꿨다.',
+ works:[{y:1781,t:'순수이성비판',bg:'\'독단의 잠\'에서 깨어난 뒤 10여 년의 침묵 끝에 완성한 비판철학의 출발점이다.',sum:'인식이 대상이 아니라 대상이 인식에 따른다는 코페르니쿠스적 전환으로 이성의 한계를 규명한다.'},
+  {y:1788,t:'실천이성비판',bg:'이론이성이 다룰 수 없는 도덕과 자유의 문제를 다루고자 후속작으로 썼다.',sum:'정언명령에 기초한 도덕법칙과 자유·영혼불멸·신의 요청을 논증한다.'},
+  {y:1790,t:'판단력비판',bg:'이론이성과 실천이성 사이의 간극을 메우고자 세 번째 비판서를 썼다.',sum:'미적 판단과 목적론적 판단을 통해 자연과 자유의 세계를 잇는 다리를 모색한다.'},
+  {y:1793,t:'이성의 한계 안에서의 종교',bg:'검열 당국과 갈등을 빚으면서도 종교를 도덕철학의 틀로 재해석하고자 썼다.',sum:'근본악과 인간의 도덕적 개선을 논하며 계시종교를 이성종교로 환원해 해석한다.'}],
+ inf:["hume","leibniz"]},
+{id:"schleiermacher",cat:"th",name:"프리드리히 슐라이어마허",en:"Friedrich Schleiermacher",b:1768,d:1834,
+ desc:'\'현대신학의 아버지.\' 종교의 본질을 \'절대의존의 감정\'에서 찾아 칸트 이후 신학의 새 길을 열었다.',
+ works:[{y:1799,t:'종교론',bg:'계몽주의로 종교를 경멸하던 베를린의 교양 있는 벗들을 향해 썼다.',sum:'종교의 본질을 교리나 도덕이 아니라 우주에 대한 직관과 감정이라 재정의한다.'},
+  {y:1821,t:'기독교신앙',bg:'현대적 학문 기준에 부합하는 조직신학을 새로 쓰고자 심혈을 기울였다.',sum:'모든 교리를 \'절대의존의 감정\'이라는 하나의 원리에서 재구성해 현대신학의 문을 연다.'},
+  {y:1838,t:'해석학과 비평(유고)',bg:'베를린대학 강의 노트를 바탕으로 사후에 제자들이 편집해 출간했다.',sum:'저자의 의도를 재구성하는 것을 목표로 삼는 근대적 해석학 이론의 기초를 놓는다.'}],
+ inf:["kant","spinoza"]},
+{id:"hegel",cat:"ph",name:"게오르크 W. F. 헤겔",en:"G. W. F. Hegel",b:1770,d:1831,
+ desc:'역사를 절대정신의 자기 전개로 읽은 변증법의 철학자. 그의 그림자는 마르크스부터 몰트만까지 드리운다.',
+ works:[{y:1807,t:'정신현상학',bg:'나폴레옹이 예나를 점령하던 날 밤, 원고를 품에 안고 피란하며 완성했다.',sum:'의식이 감각적 확신에서 절대지에 이르기까지 겪는 변증법적 발전 과정을 그린다.'},
+  {y:1821,t:'법철학',bg:'베를린대학 교수로서 국가와 윤리 공동체에 관한 강의를 정리해 출간했다.',sum:'가족·시민사회·국가로 이어지는 인륜성의 단계를 변증법적으로 전개한다.'},
+  {y:1827,t:'종교철학 강의',bg:'베를린대학에서 여러 차례 진행한 강의 노트를 제자들이 편집했다.',sum:'종교를 절대정신이 표상의 형식으로 자기를 인식하는 과정으로 해석한다.'}],
+ inf:["kant"]},
+{id:"schopenhauer",cat:"ph",name:"아르투어 쇼펜하우어",en:"Arthur Schopenhauer",b:1788,d:1860,
+ desc:'맹목적 의지의 형이상학과 염세주의로 니체와 프로이트의 무의식 개념에 길을 낸 철학자.',
+ works:[{y:1819,t:'의지와 표상으로서의 세계',bg:'헤겔의 화려한 명성에 가려 30년 가까이 무명으로 지내며 다듬은 필생의 역작이다.',sum:'세계의 본질을 맹목적이고 끝없는 \'의지\'로 보고, 예술과 금욕을 그로부터의 해방으로 제시한다.'},
+  {y:1851,t:'소품과 부록',bg:'말년에 대중적 인기를 얻게 해준 에세이 모음집이다.',sum:'삶의 지혜, 고통과 권태에 대한 성찰을 격언적 문체로 풀어낸다.'}],
+ inf:["kant"]},
+{id:"feuerbach",cat:"ph",name:"루트비히 포이어바흐",en:"Ludwig Feuerbach",b:1804,d:1872,
+ desc:'\'신학의 비밀은 인간학이다.\' 종교를 인간 소망의 투사로 읽은 그의 화살은 마르크스와 프로이트가 이어받았다.',
+ works:[{y:1841,t:'기독교의 본질',bg:'헤겔 좌파의 한 사람으로서 종교를 인간학적으로 해부하고자 썼다.',sum:'신은 인간이 자기 본질의 이상을 밖으로 투사한 것에 불과하다고 주장한다.'}],
+ inf:[["hegel",'반발']]},
+{id:"kierkegaard",cat:"ph",name:"쇠렌 키에르케고르",en:"Søren Kierkegaard",b:1813,d:1855,
+ desc:'\'주체성이 진리다.\' 실존의 세 단계와 신앙의 도약으로 헤겔의 체계에 맞선 실존주의의 아버지. 바르트와 하이데거의 공통 원천.',
+ works:[{y:1843,t:'이것이냐 저것이냐',bg:'레기네 올젠과의 파혼 직후 실존의 여러 단계를 형상화하고자 필명으로 썼다.',sum:'미적 실존과 윤리적 실존을 대비시키며 삶의 방식에 대한 결단을 촉구한다.'},
+  {y:1843,t:'두려움과 떨림',bg:'이삭을 바치라는 명령 앞에 선 아브라함의 역설을 깊이 사색하며 썼다.',sum:'윤리를 넘어서는 신앙의 역설적 도약, \'믿음의 기사\'의 실존을 그린다.'},
+  {y:1844,t:'불안의 개념',bg:'원죄와 자유의 관계를 심리학적으로 분석하고자 필명으로 썼다.',sum:'불안을 자유의 가능성 앞에서 느끼는 현기증으로 규정해 실존적 심리학의 길을 연다.'},
+  {y:1849,t:'죽음에 이르는 병',bg:'신앙의 반대말은 죄가 아니라 절망이라는 통찰을 전개하고자 썼다.',sum:'절망을 자기 자신과 바르게 관계 맺지 못하는 병으로 분석하는 실존 분석서다.'},
+  {y:1850,t:'그리스도교의 훈련',bg:'당대 덴마크 국가교회의 안일한 그리스도교를 비판하고자 썼다.',sum:'참된 제자도는 편안한 것이 아니라 세상과 부딪히는 고난의 길임을 역설한다.'}],
+ inf:[["hegel",'반발'],"luther","pascal"]},
+{id:"marx",cat:"ph",name:"카를 마르크스",en:"Karl Marx",b:1818,d:1883,
+ desc:'\'철학자들은 세계를 해석했다. 중요한 것은 변혁이다.\' 그의 종교 비판과 역사 유물론은 해방신학의 대화 상대가 되었다.',
+ works:[{y:1844,t:'헤겔 법철학 비판 서문',bg:'파리 망명 시절 종교 비판을 넘어 사회 비판으로 나아가고자 썼다.',sum:'\'종교는 인민의 아편\'이라는 유명한 명제로 종교를 사회적 소외의 산물로 규정한다.'},
+  {y:1848,t:'공산당 선언',bg:'엥겔스와 함께 공산주의자동맹의 강령으로 짧고 강렬하게 작성했다.',sum:'계급투쟁의 역사를 개괄하며 만국 노동자의 단결을 촉구한다.'},
+  {y:1867,t:'자본론 1권',bg:'런던 망명 중 대영박물관 도서관에서 방대한 자료를 연구하며 완성했다.',sum:'상품과 잉여가치 분석을 통해 자본주의 착취 구조를 체계적으로 해부한다.'}],
+ inf:["hegel","feuerbach"]},
+{id:"ritschl",cat:"th",name:"알브레히트 리츨",en:"Albrecht Ritschl",b:1822,d:1889,
+ desc:'형이상학을 걷어내고 하나님 나라의 윤리적 가치에 집중한 19세기 자유주의 신학의 설계자.',
+ works:[{y:1874,t:'칭의와 화해의 기독교 교리',bg:'형이상학적 사변을 배제한 실천적 신학을 세우고자 방대하게 저술했다.',sum:'칭의를 하나님 나라의 윤리적 가치 안에서 재해석하는 자유주의 신학의 토대를 놓는다.'}],
+ inf:["schleiermacher","kant"]},
+{id:"nietzsche",cat:"ph",name:"프리드리히 니체",en:"Friedrich Nietzsche",b:1844,d:1900,
+ desc:'\'신은 죽었다.\' 서구 형이상학과 도덕의 계보를 해체한 망치의 철학자. 20세기 신학은 그와의 대결 없이 쓰일 수 없었다.',
+ works:[{y:1883,t:'차라투스트라는 이렇게 말했다',bg:'\'신은 죽었다\'는 통찰 이후 새로운 가치를 예언자의 목소리로 선포하고자 썼다.',sum:'위버멘쉬와 영원회귀 사상을 시적 산문으로 풀어낸 철학적 서사시다.'},
+  {y:1886,t:'선악의 저편',bg:'기존 도덕철학의 전제 자체를 근본적으로 되묻고자 썼다.',sum:'선과 악의 구분 너머에서 삶을 긍정하는 새로운 가치평가를 모색한다.'},
+  {y:1887,t:'도덕의 계보',bg:'『선악의 저편』의 논증을 역사적으로 뒷받침하고자 세 편의 논문으로 썼다.',sum:'원한 감정에서 비롯된 노예도덕이 어떻게 기존 도덕을 형성했는지 계보학적으로 추적한다.'},
+  {y:1888,t:'안티크리스트',bg:'정신이 무너지기 직전 마지막 힘을 다해 격렬하게 완성했다.',sum:'그리스도교를 삶을 부정하는 원한의 종교라 격렬히 규탄한다.'}],
+ inf:["schopenhauer",["kierkegaard",'실존적 문제의식 공유']]},
+{id:"harnack",cat:"th",name:"아돌프 폰 하르낙",en:"Adolf von Harnack",b:1851,d:1930,
+ desc:'자유주의 신학의 정점. 교리사를 \'복음의 헬라화\'로 읽었고, 그의 제자 바르트가 그에게 반기를 들며 새 시대가 열렸다.',
+ works:[{y:1886,t:'교리사 교본',bg:'베를린대학 교회사 강좌를 위해 방대한 사료를 정리하며 저술했다.',sum:'교리의 역사를 \'복음의 헬라화\' 과정으로 비판적으로 서술한다.'},
+  {y:1900,t:'기독교의 본질',bg:'일반 청중을 위한 공개 강연을 책으로 엮어 펴냈다.',sum:'교리와 제도를 걷어내고 예수의 가르침의 핵심을 하나님 아버지 되심과 사랑으로 압축한다.'}],
+ inf:["ritschl"]},
+{id:"kuyper",cat:"th",name:"아브라함 카이퍼",en:"Abraham Kuyper",b:1837,d:1920,
+ desc:'\'인간 삶의 모든 영역 가운데 그리스도께서 주권을 주장하지 않으시는 영역은 단 한 치도 없다.\' 목사·신학자·정치가로 신칼뱅주의를 일으켜 신앙과 공적 삶을 통합했다.',
+ works:[{y:1880,t:'자유대학교 개교 연설(영역주권)',bg:'국가로부터 독립된 개혁주의 대학을 설립하며 그 정신을 선포했다.',sum:'학문의 모든 영역에 그리스도의 주권이 미친다는 영역주권 사상을 천명한다.'},
+  {y:1898,t:'칼빈주의 강연(스톤 강좌)',bg:'프린스턴 신학교의 초청으로 미국에서 행한 강연을 책으로 엮었다.',sum:'칼빈주의를 종교·정치·학문·예술을 아우르는 하나의 세계관으로 제시한다.'},
+  {y:1902,t:'일반은총론',bg:'교회 밖 세상 문화에도 하나님의 은혜가 작용함을 규명하고자 저술했다.',sum:'구원의 특별은총과 구별되는 일반은총 개념으로 그리스도인의 문화 참여를 정당화한다.'}],
+ inf:["calvin"]},
+{id:"bavinck",cat:"th",name:"헤르만 바빙크",en:"Herman Bavinck",b:1854,d:1921,
+ desc:'개혁신학을 학문적으로 종합한 화란의 조직신학자. 계시와 이성, 은총과 자연의 균형 잡힌 통합을 추구했다.',
+ works:[{y:1895,t:'개혁교의학 1권',bg:'화란 자유대학교에서 카이퍼의 뒤를 이어 조직신학을 가르치며 저술했다.',sum:'계시론을 중심으로 개혁신학 전통을 현대 학문과 대화시키며 체계화한다.'},
+  {y:1901,t:'개혁교의학 완간(4권)',bg:'20여 년에 걸쳐 신론·인간론·구원론·종말론까지 완성했다.',sum:'개혁신학 전통을 가장 포괄적으로 집대성한 20세기 조직신학의 걸작이다.'},
+  {y:1908,t:'계시의 철학',bg:'프린스턴 스톤 강좌 초청으로 신앙과 이성의 관계를 다루며 강연했다.',sum:'자연과 은총, 계시와 이성이 대립이 아니라 조화를 이룬다고 논증한다.'}],
+ inf:["kuyper","calvin",["schleiermacher",'비판적 대화']]},
+{id:"vos",cat:"th",name:"게할더스 보스",en:"Geerhardus Vos",b:1862,d:1949,
+ desc:'\'성경신학의 아버지.\' 구속사가 점진적으로 전개되는 흐름을 추적하는 방법으로 조직신학과 성경신학 사이에 다리를 놓았다.',
+ works:[{y:1930,t:'성경신학',bg:'프린스턴신학교에서 수십 년간 강의한 내용을 체계적으로 정리했다.',sum:'계시가 역사 속에서 점진적으로 전개된다는 구속사적 관점의 성경신학을 확립한다.'},
+  {y:1948,t:'바울의 종말론(유고)',bg:'은퇴 후 다듬어 오던 원고를 정리해 사후 가까이 출간했다.',sum:'바울 신학의 중심을 이미와 아직 사이의 종말론적 긴장으로 해석한다.'}],
+ inf:["bavinck","kuyper"]},
+{id:"berkhof",cat:"th",name:"루이스 벌코프",en:"Louis Berkhof",b:1873,d:1957,
+ desc:'프린스턴과 칼빈신학교의 조직신학자. 그의 『조직신학』은 한국을 포함한 전 세계 장로교 신학교의 표준 교과서가 되었다.',
+ works:[{y:1932,t:'조직신학',bg:'칼빈신학교에서의 오랜 강의 노트를 교과서로 엮었다.',sum:'개혁신학의 주요 교리를 명료하고 체계적으로 정리해 세계 각국 신학교의 표준 교재가 되었다.'},
+  {y:1933,t:'기독교 교리 개론',bg:'평신도와 신학생 초급자를 위해 방대한 조직신학을 축약해 썼다.',sum:'조직신학의 핵심 내용을 쉽게 풀어쓴 입문용 교리 개론서다.'}],
+ inf:["bavinck","vos","calvin"]},
+{id:"torrance",cat:"th",name:"토마스 F. 토런스",en:"Thomas F. Torrance",b:1913,d:2007,
+ desc:'바르트의 『교회교의학』을 영어로 옮기며 스코틀랜드 개혁신학과 신정통주의를 이어준 신학자. 신학과 자연과학의 대화를 개척했다.',
+ works:[{y:1969,t:'신학적 학문',bg:'자연과학의 방법론과 신학의 관계를 오랫동안 연구하며 저술했다.',sum:'신학도 대상(하나님)에 합당한 고유한 방법을 갖는 엄밀한 학문이라 논증한다.'},
+  {y:1983,t:'그리스도의 중재',bg:'성육신과 속죄를 통합적으로 이해하고자 강연 원고를 책으로 엮었다.',sum:'그리스도의 성육신 자체가 이미 화해의 시작이라는 성육신적 구속론을 전개한다.'},
+  {y:1988,t:'삼위일체 신앙',bg:'니케아 신조의 현대적 의미를 재조명하고자 저술했다.',sum:'동방 교부 전통에 기대어 삼위일체 교리가 신앙 고백의 핵심임을 재확인한다.'}],
+ inf:["barth","calvin"]},
+{id:"wundt",cat:"ps",name:"빌헬름 분트",en:"Wilhelm Wundt",b:1832,d:1920,
+ desc:'1879년 라이프치히에 최초의 심리학 실험실을 세워 심리학을 철학에서 독립시킨 \'실험심리학의 아버지\'.',
+ works:[{y:1874,t:'생리심리학 원리',bg:'라이프치히대학에 최초의 심리학 실험실을 세우며 그 방법론을 정리했다.',sum:'내성법과 실험을 결합해 심리학을 철학에서 독립된 실험과학으로 세우고자 한다.'}],
+ inf:[]},
+{id:"james",cat:"ps",name:"윌리엄 제임스",en:"William James",b:1842,d:1910,
+ desc:'실용주의 철학자이자 심리학자. 『종교적 경험의 다양성』으로 종교심리학의 문을 열었다.',
+ works:[{y:1890,t:'심리학의 원리',bg:'하버드대학 강의를 위해 12년에 걸쳐 완성한 방대한 저작이다.',sum:'의식의 흐름 개념을 제시하며 심리학을 기능주의적 관점에서 서술한다.'},
+  {y:1902,t:'종교적 경험의 다양성',bg:'에딘버러 기포드 강좌 초청으로 다양한 종교 체험 사례를 실증적으로 분석하며 강연했다.',sum:'교리가 아니라 개인의 생생한 종교 체험을 심리학적으로 유형화해 다룬다.'},
+  {y:1907,t:'실용주의',bg:'철학적 방법으로서의 실용주의를 대중에게 소개하고자 강연으로 발표했다.',sum:'어떤 관념의 진리성은 그것이 낳는 실제적 결과로 판단해야 한다고 주장한다.'}],
+ inf:[["wundt",'비판적 수용']]},
+{id:"freud",cat:"ps",name:"지그문트 프로이트",en:"Sigmund Freud",b:1856,d:1939,
+ desc:'무의식의 발견자. 종교를 \'환상\'으로 읽은 그의 도전은 20세기 신학과 목회상담이 씨름해야 할 과제가 되었다.',
+ works:[{y:1900,t:'꿈의 해석',bg:'아버지의 죽음을 겪으며 스스로 분석한 자신의 꿈들을 자료 삼아 저술했다.',sum:'꿈을 억압된 소망의 위장된 충족으로 해석하며 무의식 개념을 정립한다.'},
+  {y:1913,t:'토템과 터부',bg:'인류학 자료를 정신분석 이론으로 재해석하고자 저술했다.',sum:'오이디푸스 콤플렉스로 원시 사회의 토템 금기와 종교의 기원을 설명하려 시도한다.'},
+  {y:1927,t:'환상의 미래',bg:'말년에 종교에 대한 자신의 견해를 체계적으로 정리하고자 썼다.',sum:'종교를 유아기적 무력감에서 비롯된 집단적 환상이라 규정한다.'},
+  {y:1930,t:'문명 속의 불만',bg:'나치가 부상하던 시대적 불안 속에서 문명과 개인의 관계를 성찰하며 썼다.',sum:'문명은 본능의 억압을 대가로 이루어지며 그로 인해 불만이 필연적이라 논한다.'}],
+ inf:["schopenhauer","feuerbach","nietzsche"]},
+{id:"adler",cat:"ps",name:"알프레트 아들러",en:"Alfred Adler",b:1870,d:1937,
+ desc:'열등감과 공동체 감각의 심리학자. 프로이트와 결별하고 개인심리학을 창시했다.',
+ works:[{y:1907,t:'기관 열등감 연구',bg:'프로이트 학파 초기 활동 시절 신체적 결함과 심리의 관계를 연구하며 썼다.',sum:'신체적 열등감을 보상하려는 노력이 성격 형성에 미치는 영향을 분석한다.'},
+  {y:1912,t:'신경증적 성격에 관하여',bg:'프로이트와의 성 이론 견해차가 깊어지던 시기에 독자적 이론을 정리했다.',sum:'성적 충동보다 열등감과 우월을 향한 추구가 신경증의 핵심이라고 주장한다.'},
+  {y:1927,t:'인간 이해',bg:'프로이트와 결별한 뒤 개인심리학을 대중에게 알리고자 강연을 엮어 썼다.',sum:'공동체 감각과 삶의 style이라는 개념으로 개인심리학의 핵심을 쉽게 풀어낸다.'}],
+ inf:[["freud",'결별']]},
+{id:"jung",cat:"ps",name:"카를 구스타프 융",en:"Carl Gustav Jung",b:1875,d:1961,
+ desc:'집단무의식과 원형의 탐구자. 종교적 상징을 영혼의 언어로 읽어 신학과 심리학의 대화 창구가 되었다.',
+ works:[{y:1912,t:'무의식의 심리학(변형과 상징)',bg:'프로이트와의 결별을 앞두고 신화 자료를 연구하며 저술했다.',sum:'리비도를 성적 에너지로 국한하지 않고 신화적 상징으로 확장해 해석한다.'},
+  {y:1938,t:'심리학과 종교',bg:'예일대 테리 강좌 초청으로 종교 현상을 심리학적으로 다루고자 강연했다.',sum:'종교적 상징을 집단무의식의 원형이 드러나는 것으로 해석한다.'},
+  {y:1951,t:'아이온',bg:'그리스도 상징과 자기(Self) 원형의 관계를 깊이 연구하며 저술했다.',sum:'그리스도를 자기 원형의 역사적 상징으로 해석하는 방대한 상징 연구서다.'},
+  {y:1952,t:'욥에의 응답',bg:'구약의 욥기를 통해 신 관념 자체의 심리학적 발전을 성찰하며 썼다.',sum:'하나님 형상 안의 어두운 측면과 그 심리적 통합의 필요성을 대담하게 논한다.'}],
+ inf:[["freud",'결별'],"james","eckhart"]},
+{id:"erikson",cat:"ps",name:"에릭 에릭슨",en:"Erik Erikson",b:1902,d:1994,
+ desc:'심리사회적 발달 8단계 이론가. 『청년 루터』로 심리전기라는 장르를 열며 신학과 접점을 만들었다.',
+ works:[{y:1950,t:'유년기와 사회',bg:'나치를 피해 미국으로 이주한 뒤 자신의 임상 경험을 정리해 썼다.',sum:'인간 발달을 여덟 단계의 심리사회적 위기로 확장한 발달이론을 제시한다.'},
+  {y:1958,t:'청년 루터',bg:'정체성 위기 개념을 역사적 인물에 적용해 보고자 저술했다.',sum:'청년 루터의 정체성 위기를 심리사회적으로 분석하는 심리전기 장르를 개척한다.'}],
+ inf:["freud"]},
+{id:"rogers",cat:"ps",name:"칼 로저스",en:"Carl Rogers",b:1902,d:1987,
+ desc:'인간중심 상담의 창시자. \'무조건적 긍정적 존중\'은 목회상담 운동에 깊은 흔적을 남겼다. 키에르케고르를 애독했다.',
+ works:[{y:1942,t:'상담과 심리치료',bg:'지시적 상담 방식에 의문을 품고 자신의 임상 경험을 정리해 썼다.',sum:'상담자가 답을 주기보다 내담자 스스로 답을 찾도록 돕는 방법을 제시한다.'},
+  {y:1951,t:'내담자 중심 치료',bg:'자신의 치료 접근을 이론적으로 체계화하고자 저술했다.',sum:'공감·진솔성·무조건적 긍정적 존중이라는 치료의 핵심 조건을 정립한다.'},
+  {y:1961,t:'진정한 사람되기',bg:'수십 년간의 임상 논문과 성찰을 대중서로 엮어 펴냈다.',sum:'완결된 상태가 아니라 \'되어가는 과정\'으로서의 충분히 기능하는 인간을 그린다.'}],
+ inf:["kierkegaard",["freud",'비판']]},
+{id:"skinner",cat:"ps",name:"B. F. 스키너",en:"B. F. Skinner",b:1904,d:1990,
+ desc:'행동주의의 완성자. 자유와 존엄에 대한 그의 도발은 인간론을 둘러싼 신학적 논쟁을 불렀다.',
+ works:[{y:1938,t:'유기체의 행동',bg:'쥐와 비둘기를 이용한 조작적 조건형성 실험 결과를 집대성했다.',sum:'행동은 그 결과(강화와 처벌)에 의해 형성된다는 조작적 조건형성 이론을 확립한다.'},
+  {y:1948,t:'월든 투',bg:'행동주의 원리를 사회 설계에 적용해 보는 사고실험으로 소설 형식을 빌려 썼다.',sum:'행동공학으로 설계된 이상적 공동체를 그리며 자유의지 개념에 도전한다.'},
+  {y:1971,t:'자유와 존엄을 넘어서',bg:'인본주의적 자유의지 옹호론에 정면으로 반박하고자 썼다.',sum:'자유와 존엄은 환상이며 환경 통제를 통한 행동 설계가 더 인간적이라 주장한다.'}],
+ inf:[]},
+{id:"frankl",cat:"ps",name:"빅토어 프랑클",en:"Viktor Frankl",b:1905,d:1997,
+ desc:'수용소에서 의미를 발견한 로고테라피의 창시자. \'왜 사는지 아는 사람은 어떤 상황도 견딜 수 있다.\'',
+ works:[{y:1946,t:'죽음의 수용소에서',bg:'아우슈비츠 등 나치 수용소에서 살아남은 직후 9일 만에 구술로 완성했다.',sum:'극한의 고통 속에서도 삶의 의미를 발견하려는 인간 정신의 힘을 증언한다.'},
+  {y:1946,t:'의사와 영혼',bg:'수용소 체험 이전부터 구상해 온 로고테라피 이론을 정리해 썼다.',sum:'쾌락이나 권력이 아니라 의미를 향한 의지가 인간의 근본 동기라고 논증한다.'},
+  {y:1948,t:'무의식의 하나님',bg:'정신의학과 종교의 관계를 임상적으로 성찰하며 저술했다.',sum:'인간에게는 의식하지 못해도 초월을 향한 무의식적 종교성이 있다고 주장한다.'}],
+ inf:[["freud",'비판적 수용'],["adler",'결별']]},
+{id:"maslow",cat:"ps",name:"에이브러햄 매슬로",en:"Abraham Maslow",b:1908,d:1970,
+ desc:'욕구 위계와 자아실현의 심리학자. 인본주의 심리학의 \'제3세력\'을 이끌었다.',
+ works:[{y:1943,t:'인간 동기 이론(논문)',bg:'행동주의와 정신분석의 병리 중심 접근에 반발하며 논문으로 발표했다.',sum:'생리적 욕구부터 자아실현까지 이어지는 욕구 위계 이론을 처음 제시한다.'},
+  {y:1954,t:'동기와 성격',bg:'앞선 논문의 이론을 확장해 인본주의 심리학의 토대서로 저술했다.',sum:'병리가 아닌 건강한 인간의 성장과 자아실현을 심리학의 중심 주제로 삼는다.'},
+  {y:1964,t:'종교, 가치, 절정경험',bg:'신비 체험을 병리가 아닌 건강한 현상으로 재조명하고자 썼다.',sum:'일상 속에서 경험하는 절정경험을 세속화된 종교적 체험으로 분석한다.'}],
+ inf:["adler","james"]},
+{id:"boisen",cat:"ps",name:"안톤 보이슨",en:"Anton Boisen",b:1876,d:1965,
+ desc:'자신의 정신증 경험을 \'살아있는 인간 문서\'로 성찰하며 임상목회교육(CPE)을 창시한 목회신학자. 오늘날 목회상담 훈련의 기초를 놓았다.',
+ works:[{y:1936,t:'내면의 세계와 그 너머',bg:'자신이 겪은 정신증적 위기를 스스로 성찰하며 저술했다.',sum:'정신증 체험을 \'살아있는 인간 문서\'로 읽어내며 임상목회교육의 토대를 놓는다.'}],
+ inf:["james"]},
+{id:"winnicott",cat:"ps",name:"도널드 위니컷",en:"Donald Winnicott",b:1896,d:1971,
+ desc:'\'충분히 좋은 어머니\'와 중간대상 개념의 소아과 의사이자 정신분석가. 신뢰와 놀이의 심리학으로 목회상담과 아동 사역에 널리 쓰인다.',
+ works:[{y:1953,t:'중간대상과 중간현상',bg:'소아과 임상에서 아이들이 애착하는 담요·인형을 관찰하며 발표한 논문이다.',sum:'엄마와 분리되는 과정에서 아이가 의지하는 중간대상 개념을 제시한다.'},
+  {y:1960,t:'충분히 좋은 어머니(논문)',bg:'완벽한 양육이 아니라 적당한 양육의 중요성을 임상 경험으로 논하고자 썼다.',sum:'완벽하지 않아도 적절히 반응하는 양육이 건강한 자아 발달에 충분하다고 주장한다.'},
+  {y:1971,t:'놀이와 현실',bg:'평생의 임상과 이론을 아우르는 마지막 저작으로 완성했다.',sum:'놀이를 통해 내적 현실과 외적 현실 사이의 중간영역을 창조하는 과정을 논한다.'}],
+ inf:["freud"]},
+{id:"husserl",cat:"ph",name:"에드문트 후설",en:"Edmund Husserl",b:1859,d:1938,
+ desc:'\'사태 자체로!\' 현상학의 창시자. 하이데거·레비나스·리쾨르가 모두 그의 강의실에서 나왔다.',
+ works:[{y:1900,t:'논리연구',bg:'심리학주의에 맞서 논리학의 객관적 토대를 규명하고자 저술했다.',sum:'의식이 언제나 \'무엇에 관한\' 의식이라는 지향성 개념으로 현상학의 기초를 놓는다.'},
+  {y:1913,t:'이념들 I',bg:'현상학을 하나의 엄밀한 학문 방법론으로 체계화하고자 썼다.',sum:'자연적 태도를 판단중지(에포케)하고 순수의식을 기술하는 현상학적 환원을 제시한다.'}],
+ inf:[]},
+{id:"heidegger",cat:"ph",name:"마르틴 하이데거",en:"Martin Heidegger",b:1889,d:1976,
+ desc:'존재 물음의 부활. 『존재와 시간』의 실존 분석은 불트만의 비신화화와 틸리히의 신학에 직접 흘러들었다.',
+ works:[{y:1927,t:'존재와 시간',bg:'프라이부르크대학 교수직을 얻기 위해 서둘러 미완성인 채 출간했다.',sum:'존재 물음을 되살리기 위해 현존재의 시간성과 죽음을 향한 존재를 분석한다.'},
+  {y:1947,t:'휴머니즘 서간',bg:'사르트르식 실존주의와의 거리를 밝히고자 프랑스 학자의 질문에 답하며 썼다.',sum:'인간을 존재의 진리가 거하는 \'존재의 목자\'로 재규정한다.'}],
+ inf:["husserl","kierkegaard","nietzsche","augustine"]},
+{id:"wittgenstein",cat:"ph",name:"루트비히 비트겐슈타인",en:"Ludwig Wittgenstein",b:1889,d:1951,
+ desc:'언어의 한계가 세계의 한계. 전·후기 사상 모두 \'말할 수 없는 것\'에 대한 경외를 품었고, 종교언어 철학의 물꼬를 텄다.',
+ works:[{y:1921,t:'논리철학논고',bg:'제1차 세계대전 참호와 포로수용소에서 틈틈이 써 내려갔다.',sum:'언어가 세계를 그림처럼 묘사한다는 그림이론으로 말할 수 있는 것의 한계를 긋는다.'},
+  {y:1953,t:'철학적 탐구(사후)',bg:'케임브리지로 돌아와 전기 사상을 스스로 비판하며 다시 쓴 유고다.',sum:'언어의 의미는 고정된 그림이 아니라 삶의 형식 속 \'언어게임\'의 사용에 있다고 논한다.'}],
+ inf:["kierkegaard","augustine"]},
+{id:"gadamer",cat:"ph",name:"한스게오르크 가다머",en:"Hans-Georg Gadamer",b:1900,d:2002,
+ desc:'철학적 해석학의 완성자. \'지평 융합\'과 영향사 의식은 성서 해석학의 필수 어휘가 되었다.',
+ works:[{y:1960,t:'진리와 방법',bg:'하이델베르크대학에서 은퇴를 앞두고 평생의 사유를 집대성했다.',sum:'이해란 해석자의 지평과 텍스트의 지평이 융합되는 역사적 사건이라 논증한다.'}],
+ inf:["heidegger","husserl"]},
+{id:"sartre",cat:"ph",name:"장폴 사르트르",en:"Jean-Paul Sartre",b:1905,d:1980,
+ desc:'\'실존은 본질에 앞선다.\' 무신론적 실존주의의 대변자로 20세기 중반 신학의 주요 대화(이자 대결) 상대.',
+ works:[{y:1943,t:'존재와 무',bg:'독일 포로수용소 생활 이후 파리에서 현상학적 존재론을 완성하고자 썼다.',sum:'의식(대자존재)과 사물(즉자존재)을 구분하며 인간이 자유로 저주받았다고 논한다.'},
+  {y:1946,t:'실존주의는 휴머니즘이다',bg:'실존주의가 절망의 철학이라는 비난에 답하고자 대중 강연으로 발표했다.',sum:'실존이 본질에 앞선다는 명제로 인간이 스스로를 만들어가는 자유와 책임을 강조한다.'}],
+ inf:["heidegger","husserl","kierkegaard"]},
+{id:"levinas",cat:"ph",name:"에마뉘엘 레비나스",en:"Emmanuel Levinas",b:1906,d:1995,
+ desc:'\'타자의 얼굴\'에서 윤리의 기원을 본 철학자. 존재론보다 윤리가 제일철학이라는 전복으로 신학에 새 언어를 주었다.',
+ works:[{y:1961,t:'전체성과 무한',bg:'홀로코스트로 가족을 잃은 경험을 배경으로 서구 존재론 전통 전체를 되묻고자 썼다.',sum:'타자의 얼굴과 마주하는 것 자체가 윤리의 근원이라는 \'얼굴의 철학\'을 전개한다.'},
+  {y:1974,t:'존재와 달리, 존재사건 저편',bg:'존재론 언어 자체의 한계를 넘어서고자 더 급진적인 언어로 다시 썼다.',sum:'주체를 타자에 대한 무한한 책임으로 재규정하며 윤리를 존재론보다 앞세운다.'}],
+ inf:["husserl",["heidegger",'비판적 수용']]},
+{id:"ricoeur",cat:"ph",name:"폴 리쾨르",en:"Paul Ricoeur",b:1913,d:2005,
+ desc:'\'의심의 해석학\'과 \'순진성 이후의 순진성\'. 상징과 이야기의 철학으로 성서 해석학에 가장 큰 선물을 남긴 철학자.',
+ works:[{y:1969,t:'해석의 갈등',bg:'구조주의와 정신분석 등 서로 다른 해석 방법들을 화해시키고자 논문을 모았다.',sum:'프로이트의 \'의심의 해석학\'과 상징의 \'회복의 해석학\'을 함께 아우르려 시도한다.'},
+  {y:1983,t:'시간과 이야기(전3권)',bg:'인간이 시간을 경험하는 방식을 서사 이론으로 규명하고자 방대하게 저술했다.',sum:'이야기 구성 행위(뮈토스)가 흩어진 시간 경험에 통일성을 부여한다고 논증한다.'},
+  {y:1990,t:'타자로서의 자기 자신',bg:'기포드 강좌 초청으로 자기 정체성 문제를 종합적으로 다뤘다.',sum:'자기 동일성이 아니라 이야기를 통해 구성되는 \'자기 정체성\' 개념을 제시한다.'}],
+ inf:["husserl","gadamer",["freud",'의심의 해석학']]},
+{id:"foucault",cat:"ph",name:"미셸 푸코",en:"Michel Foucault",b:1926,d:1984,
+ desc:'권력과 지식의 계보학자. 니체의 방법을 이어받아 근대적 주체와 제도의 탄생을 해부했다.',
+ works:[{y:1961,t:'광기의 역사',bg:'박사학위 논문으로, 이성이 광기를 배제해온 역사를 추적하고자 썼다.',sum:'광기가 근대에 이르러 어떻게 \'비이성\'으로 감금·배제되었는지 계보학적으로 분석한다.'},
+  {y:1966,t:'말과 사물',bg:'각 시대의 지식이 작동하는 무의식적 틀을 규명하고자 저술했다.',sum:'인간이라는 개념 자체가 근대에 등장한 최근의 발명품에 불과하다고 주장한다.'},
+  {y:1975,t:'감시와 처벌',bg:'근대 감옥 제도의 탄생을 통해 권력의 작동 방식을 분석하고자 썼다.',sum:'파놉티콘을 모델로 규율 권력이 신체를 어떻게 훈육하는지 파헤친다.'}],
+ inf:["nietzsche","heidegger"]},
+{id:"derrida",cat:"ph",name:"자크 데리다",en:"Jacques Derrida",b:1930,d:2004,
+ desc:'해체(déconstruction)의 철학자. 후기에는 선물·용서·환대를 사유하며 부정신학과 깊은 대화를 나눴다.',
+ works:[{y:1967,t:'그라마톨로지',bg:'서구 철학이 말(음성)을 글(문자)보다 우위에 둬 온 전통을 문제 삼고자 썼다.',sum:'텍스트 바깥은 없다는 유명한 명제로 해체(déconstruction)의 방법을 전개한다.'},
+  {y:1992,t:'죽음의 선물',bg:'윤리와 종교의 관계를 다룬 세미나 강의를 바탕으로 저술했다.',sum:'진정한 선물은 계산과 교환의 논리를 벗어나야 한다는 역설을 사유한다.'}],
+ inf:["heidegger","husserl","levinas"]},
+{id:"habermas",cat:"ph",name:"위르겐 하버마스",en:"Jürgen Habermas",b:1929,d:null,
+ desc:'의사소통 합리성의 철학자. 후기에 \'탈세속 사회\'를 말하며 종교의 공적 역할을 재평가했다.',
+ works:[{y:1981,t:'의사소통행위이론',bg:'프랑크푸르트학파의 비판이론을 언어철학적으로 재구성하고자 방대히 저술했다.',sum:'강압 없는 합의를 지향하는 의사소통적 합리성을 근대성의 미완의 기획으로 옹호한다.'},
+  {y:2001,t:'신앙과 지식',bg:'평화상 수상 연설로, 9·11 이후 세속과 종교의 관계를 다시 성찰하며 발표했다.',sum:'세속 이성과 종교적 전통이 서로 배우는 \'탈세속 사회\'의 가능성을 모색한다.'}],
+ inf:["marx","kant"]},
+{id:"taylor",cat:"ph",name:"찰스 테일러",en:"Charles Taylor",b:1931,d:null,
+ desc:'『세속의 시대』로 세속화 논의의 지형을 바꾼 가톨릭 철학자. 근대적 자아의 형성사를 추적했다.',
+ works:[{y:1989,t:'자아의 원천들',bg:'근대적 자아 정체성이 형성되어 온 사상사적 과정을 추적하고자 저술했다.',sum:'근대의 도덕적 지평이 어떤 역사적 원천에서 비롯되었는지 방대하게 서술한다.'},
+  {y:2007,t:'세속의 시대',bg:'세속화 논쟁의 지형을 새롭게 바꾸고자 십수 년에 걸쳐 완성했다.',sum:'신앙이 불가능해진 것이 아니라 여러 선택지 중 하나가 된 조건 변화로 세속화를 재정의한다.'}],
+ inf:["hegel","wittgenstein"]},
+{id:"barth",cat:"th",name:"카를 바르트",en:"Karl Barth",b:1886,d:1968,
+ desc:'\'하나님은 하나님이시다.\' 『로마서 강해』라는 폭탄으로 자유주의 신학의 놀이터를 폭파하고 20세기 신학의 방향을 바꿨다.',
+ works:[{y:1919,t:'로마서 강해(초판)',bg:'제1차 세계대전의 참상과 자유주의 신학의 붕괴를 목도하며 시골 목회 중 썼다.',sum:'인간과 전혀 다른 \'전적 타자\'이신 하나님을 선포하며 자유주의 신학에 폭탄을 던졌다.'},
+  {y:1932,t:'교회교의학(집필 시작)',bg:'본대학 교수직에서 나치에 저항하다 스위스로 추방된 이후에도 계속 집필했다.',sum:'그리스도 중심적으로 신학 전체를 재구성한 13권 분량의 20세기 최대 조직신학이다.'},
+  {y:1934,t:'바르멘 선언',bg:'독일 고백교회 회의를 주도하며 나치에 굴복한 국가교회에 맞서 초안을 작성했다.',sum:'교회의 유일한 머리는 그리스도뿐이라 선언하며 히틀러 숭배에 저항한다.'},
+  {y:1963,t:'복음주의 신학이란 무엇인가',bg:'은퇴를 앞두고 미국 강연 여행 중 신학생들에게 남긴 강의다.',sum:'신학함이란 곧 경이·근심·헌신 속에서 하나님 말씀에 응답하는 일이라 말한다.'}],
+ inf:["kierkegaard","calvin","luther",["schleiermacher",'반발'],["harnack",'스승에 대한 반발']]},
+{id:"bultmann",cat:"th",name:"루돌프 불트만",en:"Rudolf Bultmann",b:1884,d:1976,
+ desc:'비신화화와 실존론적 해석의 신학자. 하이데거의 실존 분석을 신약 해석의 도구로 삼았다.',
+ works:[{y:1921,t:'공관복음 전승사',bg:'양식비평 방법론으로 복음서 형성 과정을 규명하고자 저술했다.',sum:'복음서 각 단락이 초대교회 공동체의 필요 속에서 형성됐다는 양식사적 분석을 제시한다.'},
+  {y:1941,t:'신약성서와 신화',bg:'신약의 신화적 세계관이 현대인에게 걸림돌이 된다고 보고 강연으로 발표했다.',sum:'신화적 외피를 벗기고 그 실존론적 의미를 드러내는 \'비신화화\'를 제안한다.'},
+  {y:1941,t:'요한복음 주석',bg:'평생의 신약학 연구를 집대성한 대표 주석서로 저술했다.',sum:'영지주의적 배경 가설을 바탕으로 요한복음의 신학적 메시지를 실존론적으로 해석한다.'}],
+ inf:["heidegger","harnack",["barth",'초기 동지, 이후 결별']]},
+{id:"brunner",cat:"th",name:"에밀 브루너",en:"Emil Brunner",b:1889,d:1966,
+ desc:'만남의 신학자. 자연신학을 둘러싸고 바르트와 벌인 \'자연과 은총\' 논쟁으로 유명하다.',
+ works:[{y:1934,t:'자연과 은총',bg:'자연신학의 여지를 두자는 취지로 바르트에게 공개서한 형식으로 썼다.',sum:'타락한 인간에게도 하나님 형상의 흔적이 남아 계시를 접할 \'접촉점\'이 있다고 주장한다.'},
+  {y:1937,t:'만남으로서의 진리',bg:'객관적 진리 명제보다 인격적 만남을 강조하는 신학을 전개하며 썼다.',sum:'진리란 정보가 아니라 하나님과 인간의 인격적 만남 속에서 일어나는 사건이라 논한다.'}],
+ inf:["kierkegaard",["barth",'논쟁(자연신학)']]},
+{id:"tillich",cat:"th",name:"파울 틸리히",en:"Paul Tillich",b:1886,d:1965,
+ desc:'\'궁극적 관심\'의 신학자. 상관관계 방법으로 실존의 물음과 계시의 응답을 잇는 경계선의 신학을 세웠다.',
+ works:[{y:1951,t:'조직신학 1권',bg:'나치를 피해 미국으로 망명한 뒤 유니온신학교에서 오래 구상한 체계를 펴냈다.',sum:'인간 실존의 물음과 계시의 응답을 짝짓는 \'상관관계 방법\'으로 신학을 전개한다.'},
+  {y:1952,t:'존재에의 용기',bg:'실존주의 철학과 현대인의 불안을 신학적으로 다루고자 강연을 엮어 썼다.',sum:'비존재의 위협 앞에서 \'존재 자체\'이신 하나님께 뿌리내리는 용기를 논한다.'},
+  {y:1957,t:'신앙의 역동성',bg:'신앙을 지적 동의로 오해하는 대중적 통념에 답하고자 대중서로 썼다.',sum:'신앙을 \'궁극적 관심에 사로잡힘\'으로 재정의하는 그의 신학의 핵심을 요약한다.'}],
+ inf:["kierkegaard","heidegger","eckhart"]},
+{id:"bonhoeffer",cat:"th",name:"디트리히 본회퍼",en:"Dietrich Bonhoeffer",b:1906,d:1945,
+ desc:'\'값싼 은혜\'를 거부하고 히틀러에 저항하다 순교한 신학자. 옥중에서 \'성인이 된 세상\'의 신학을 꿈꿨다.',
+ works:[{y:1937,t:'나를 따르라',bg:'불법화된 고백교회 지하 신학교 핑켄발데에서 학생들을 가르치며 썼다.',sum:'값싼 은혜를 거부하고 그리스도를 따르는 값비싼 제자도를 촉구한다.'},
+  {y:1939,t:'신도의 공동생활',bg:'핑켄발데 신학교 공동체 생활의 경험을 짧게 정리해 썼다.',sum:'그리스도인 공동체의 기도와 삶의 리듬을 구체적으로 안내한다.'},
+  {y:1949,t:'윤리학(유고)',bg:'처형되기까지 틈틈이 써 내려간 미완성 원고를 제자들이 편집해 펴냈다.',sum:'구체적 현실 속에서 책임적으로 응답하는 그리스도교 윤리를 모색한다.'},
+  {y:1951,t:'옥중서신(사후)',bg:'히틀러 암살 모의 가담 혐의로 투옥된 감옥에서 가족과 친구에게 보낸 편지들이다.',sum:'\'성인이 된 세상\'에서 종교 없는 그리스도교라는 화두를 던지며 훗날 큰 반향을 일으킨다.'}],
+ inf:["barth","luther","harnack"]},
+{id:"niebuhr",cat:"th",name:"라인홀드 니버",en:"Reinhold Niebuhr",b:1892,d:1971,
+ desc:'기독교 현실주의의 대표자. 죄론에 기초한 사회윤리로 미국 공적 담론에 깊이 참여했다.',
+ works:[{y:1932,t:'도덕적 인간과 비도덕적 사회',bg:'대공황기 미국 사회의 불의를 목도하며 낙관적 자유주의 윤리를 비판하고자 썼다.',sum:'개인의 도덕성과 집단의 도덕성은 다르며, 사회정의는 권력의 균형을 통해서만 가능하다고 논한다.'},
+  {y:1941,t:'인간의 본성과 운명',bg:'에딘버러 기포드 강좌 초청으로 인간론을 신학적으로 재정립하고자 강연했다.',sum:'인간을 이성과 자유, 그리고 죄의 불가피성이 공존하는 역설적 존재로 그린다.'}],
+ inf:["augustine","kierkegaard"]},
+{id:"lewis",cat:"th",name:"C. S. 루이스",en:"C. S. Lewis",b:1898,d:1963,
+ desc:'20세기 최고의 평신도 변증가. 상상력과 논증을 결합해 \'순전한 기독교\'를 대중의 언어로 번역했다.',
+ works:[{y:1940,t:'고통의 문제',bg:'제2차 세계대전 발발 직후 라디오 강연을 준비하며 저술했다.',sum:'선하신 하나님과 고통의 존재가 어떻게 양립할 수 있는지 대중적으로 변증한다.'},
+  {y:1942,t:'스크루테이프의 편지',bg:'고참 악마가 신참 악마 조카에게 유혹의 기술을 가르치는 형식을 착안해 썼다.',sum:'악마의 시선을 빌려 인간의 일상적 죄와 유혹의 심리를 풍자적으로 드러낸다.'},
+  {y:1950,t:'나니아 연대기(첫 권)',bg:'어린 시절 옷장 이미지를 오래 품고 있다가 대녀를 위해 이야기로 풀어냈다.',sum:'사자 아슬란을 통해 희생과 부활의 복음 이야기를 판타지 동화로 그려낸다.'},
+  {y:1952,t:'순전한 기독교',bg:'전시 BBC 라디오 강연 원고들을 묶어 책으로 펴냈다.',sum:'교파를 초월한 그리스도교 신앙의 핵심 논리를 일상 언어로 변증한다.'},
+  {y:1961,t:'슬픔의 해부',bg:'뒤늦게 만난 아내를 암으로 잃은 슬픔을 가명으로 정직하게 기록했다.',sum:'신앙인의 상실과 의심, 그 안에서도 지속되는 소망을 가감 없이 고백한다.'}],
+ inf:["augustine"]},
+{id:"moltmann",cat:"th",name:"위르겐 몰트만",en:"Jürgen Moltmann",b:1926,d:2024,
+ desc:'희망의 신학자. 종말론을 신학의 부록에서 서론으로 옮겼고, 십자가에서 함께 고난받으시는 하나님을 증언했다.',
+ works:[{y:1964,t:'희망의 신학',bg:'제2차 세계대전 포로 시절의 절망을 딛고 종말론을 새롭게 조명하고자 썼다.',sum:'종말론을 신학의 부록이 아니라 출발점으로 삼아 미래의 하나님을 향한 희망을 논한다.'},
+  {y:1972,t:'십자가에 달리신 하나님',bg:'아우슈비츠 이후 고통의 문제와 씨름하며 심혈을 기울여 저술했다.',sum:'하나님이 십자가에서 인간의 고난에 친히 참여하신다는 \'고난받는 하나님\'을 논증한다.'},
+  {y:1975,t:'성령의 능력 안에 있는 교회',bg:'희망의 신학, 십자가 신학에 이어 조직신학 3부작을 완성하고자 썼다.',sum:'교회를 제도가 아니라 성령이 이끄는 하나님 백성의 메시아적 공동체로 그린다.'},
+  {y:1985,t:'창조 안에 계신 하나님',bg:'생태 위기에 대한 신학적 응답을 모색하며 저술했다.',sum:'창조 세계를 성령의 내주 공간으로 이해하는 생태학적 창조론을 전개한다.'}],
+ inf:["barth","hegel","luther"]},
+{id:"pannenberg",cat:"th",name:"볼프하르트 판넨베르크",en:"Wolfhart Pannenberg",b:1928,d:2014,
+ desc:'\'역사로서의 계시.\' 보편사와 이성의 공적 무대에서 신학의 진리 주장을 변호한 조직신학자.',
+ works:[{y:1961,t:'역사로서의 계시',bg:'뮌헨의 젊은 신학자 모임과 공동 연구로 저술했다.',sum:'계시는 내적 체험이 아니라 공적 역사 속 사건으로 이해되어야 한다고 주장한다.'},
+  {y:1988,t:'조직신학 1권',bg:'평생의 학문적 여정을 집대성한 3부작 조직신학의 첫 권으로 썼다.',sum:'신학의 진리 주장을 이성과 역사학의 공적 기준 앞에 세워 변호한다.'}],
+ inf:["barth","hegel"]},
+{id:"kung",cat:"th",name:"한스 큉",en:"Hans Küng",b:1928,d:2021,
+ desc:'교회 개혁과 세계윤리 운동의 가톨릭 신학자. 교황 무오설 비판으로 교수직을 잃었으나 대화를 멈추지 않았다.',
+ works:[{y:1971,t:'무오한가?',bg:'제2차 바티칸 공의회 이후 교황 무오설을 역사적으로 재검토하며 썼다.',sum:'교황도 오류에서 자유롭지 않다고 주장해 로마 교황청과의 갈등을 촉발한다.'},
+  {y:1974,t:'그리스도인이 된다는 것',bg:'현대인에게 그리스도교 신앙의 본질을 다시 설명하고자 대중적으로 저술했다.',sum:'역사적 예수로 돌아가 그리스도인 됨의 의미를 새롭게 풀어낸다.'},
+  {y:1990,t:'세계윤리 구상',bg:'종교 간 대화와 평화를 위한 공통 윤리 기반을 모색하며 썼다.',sum:'세계 종교들이 공유할 수 있는 최소한의 윤리적 합의를 제안한다.'}],
+ inf:["barth"]},
+{id:"gutierrez",cat:"th",name:"구스타보 구티에레스",en:"Gustavo Gutiérrez",b:1928,d:2024,
+ desc:'해방신학의 아버지. \'가난한 자들의 우선적 선택\'을 신학의 중심에 세운 페루의 사제.',
+ works:[{y:1971,t:'해방신학',bg:'라틴아메리카 빈민 사목 경험을 신학적으로 성찰하며 저술했다.',sum:'가난한 자를 향한 하나님의 우선적 선택을 신학의 중심 원리로 제시한다.'},
+  {y:1983,t:'우물에서 생수를 마시련다',bg:'해방신학이 영성 없는 사회이론이라는 비판에 답하고자 썼다.',sum:'가난한 이들과 함께하는 삶 자체가 하나의 영성의 길임을 보여준다.'}],
+ inf:["moltmann",["marx",'비판적 대화']]},
+{id:"plantinga",cat:"th",name:"앨빈 플란팅가",en:"Alvin Plantinga",b:1932,d:null,
+ desc:'개혁주의 인식론으로 분석철학 무대에서 유신론의 지적 정당성을 복권시킨 기독교 철학의 거장.',
+ works:[{y:1974,t:'신, 자유, 악',bg:'논리적 악의 문제 논증에 분석철학적으로 정면 대응하고자 저술했다.',sum:'자유의지 변론으로 신의 존재와 악의 존재가 논리적으로 모순되지 않음을 논증한다.'},
+  {y:1993,t:'보증된 기독교 믿음(3부작)',bg:'인식론 3부작의 완결편으로 신앙의 합리성을 정면으로 다뤘다.',sum:'올바르게 기능하는 인식 능력이라는 개념으로 신앙이 \'보증\'을 가질 수 있다고 논증한다.'},
+  {y:2000,t:'보증된 기독교 믿음',bg:'오랜 연구를 집대성해 그리스도교 신앙 특유의 인식론을 제시했다.',sum:'성령의 내적 증거가 신앙에 지적 정당성을 부여할 수 있다고 논한다.'}],
+ inf:["calvin","aquinas","kuyper"]}
+];
+
+/* ==========================================================
+   학파·전통 네트워크: 사상적 계열(학파·전통·운동)이 어떤 사상가들을
+   하나로 묶는지 보여준다. 한 사람이 여러 학파에 걸칠 수 있고,
+   note는 그 사람이 이 계열 안에서 차지하는 위치에 대한 짧은 한 줄 설명.
+   ========================================================== */
+const SCHOOLS = [
+{id:"calvinism",name:"칼뱅주의·개혁전통",
+ blurb:"하나님의 절대 주권과 성경의 권위를 축으로 칼뱅에게서 시작되어 장로교·개혁교회로 이어진 신학 전통.",
+ links:[
+  {id:"calvin",note:"제네바에서 개혁신학의 체계를 세운 원천"},
+  {id:"knox",note:"스코틀랜드 장로교회로 이식"},
+  {id:"arminius",note:"내부에서 예정론에 이의를 제기해 논쟁을 촉발"},
+  {id:"edwards",note:"미국 대각성 운동 속에서 칼뱅주의를 갱신"},
+  {id:"kuyper",note:"신칼뱅주의로 확장"},
+  {id:"bavinck",note:"개혁교의학으로 학문적 종합"},
+  {id:"vos",note:"구속사적 성경신학으로 심화"},
+  {id:"berkhof",note:"세계 장로교 신학교의 표준 교과서를 저술"},
+  {id:"barth",note:"개혁전통 안에서 20세기적 재진술을 시도"},
+  {id:"torrance",note:"스코틀랜드 개혁신학과 바르트를 연결"},
+  {id:"plantinga",note:"개혁주의 인식론으로 철학 무대에서 계승"},
+ ]},
+{id:"neocalvinism",name:"신칼뱅주의",
+ blurb:"카이퍼가 일으킨 화란 개혁주의 운동. 영역주권과 일반은총 개념으로 신앙을 학문·정치·문화 전 영역의 세계관으로 확장했다.",
+ links:[
+  {id:"kuyper",note:"영역주권 선언으로 운동을 창시"},
+  {id:"bavinck",note:"운동의 신학적 토대를 학문적으로 다짐"},
+  {id:"vos",note:"성경신학 분야에서 전통을 심화"},
+  {id:"berkhof",note:"미국·세계 신학교육으로 확산시킴"},
+  {id:"plantinga",note:"개혁주의 인식론으로 현대 철학에 접목"},
+ ]},
+{id:"reformation",name:"종교개혁",
+ blurb:"오직 성경, 오직 은총, 오직 믿음을 기치로 16세기 서방교회를 뒤흔든 개혁 운동. 그 전야의 선구자들까지 아우른다.",
+ links:[
+  {id:"wycliffe",note:"'종교개혁의 새벽별' — 성경의 권위를 앞세움"},
+  {id:"hus",note:"보헤미아에서 개혁의 불씨를 이어감"},
+  {id:"erasmus",note:"인문주의로 개혁의 알을 낳았으나 결별"},
+  {id:"luther",note:"이신칭의 재발견으로 개혁의 문을 엶"},
+  {id:"zwingli",note:"취리히에서 성경 강해 중심의 개혁을 이끎"},
+  {id:"melanchthon",note:"루터파 신학을 체계화"},
+  {id:"calvin",note:"개혁파 전통의 체계를 완성"},
+  {id:"knox",note:"스코틀랜드에서 개혁을 완수"},
+ ]},
+{id:"liberal_theology",name:"자유주의 신학",
+ blurb:"칸트 이후의 학문 조건 속에서 종교의 본질을 감정·윤리·역사 연구로 재정초하려 한 19세기 개신교 신학의 큰 흐름.",
+ links:[
+  {id:"schleiermacher",note:"'절대의존의 감정'으로 현대신학의 문을 엶"},
+  {id:"ritschl",note:"하나님 나라의 윤리적 가치로 재구성"},
+  {id:"harnack",note:"역사비평으로 정점에 이름"},
+ ]},
+{id:"neo_orthodoxy",name:"신정통주의·변증법적 신학",
+ blurb:"제1차 세계대전 이후 자유주의 신학에 반발하며 하나님의 '전적 타자성'과 말씀의 계시를 되살린 20세기 신학 운동.",
+ links:[
+  {id:"barth",note:"『로마서 강해』로 운동의 포문을 엶"},
+  {id:"brunner",note:"'만남의 신학' — 자연신학 논쟁의 다른 축"},
+  {id:"bultmann",note:"초기 동지였으나 비신화화로 갈라섬"},
+  {id:"bonhoeffer",note:"저항과 옥중 신학으로 전통을 확장"},
+  {id:"niebuhr",note:"미국에서 기독교 현실주의로 전개"},
+  {id:"torrance",note:"바르트 신학을 영어권에 매개"},
+ ]},
+{id:"german_philosophy",name:"독일철학 전통",
+ blurb:"칸트의 비판철학에서 관념론·생철학·현상학까지, 근현대 신학의 조건 자체를 바꾼 독일어권 철학의 큰 물줄기.",
+ links:[
+  {id:"kant",note:"비판철학으로 전통의 출발점을 놓음"},
+  {id:"hegel",note:"변증법적 관념론으로 정점을 이룸"},
+  {id:"schleiermacher",note:"관념론과 대화하며 신학에 이식"},
+  {id:"schopenhauer",note:"의지의 형이상학으로 반(反)헤겔 노선"},
+  {id:"feuerbach",note:"헤겔 좌파의 종교 비판"},
+  {id:"marx",note:"변증법을 유물론으로 전복"},
+  {id:"nietzsche",note:"형이상학 전통 자체를 해체"},
+  {id:"husserl",note:"현상학으로 새 출발점을 놓음"},
+  {id:"heidegger",note:"존재 물음으로 전통을 재점화"},
+  {id:"gadamer",note:"철학적 해석학으로 계승"},
+  {id:"habermas",note:"의사소통 합리성으로 비판적 계승"},
+ ]},
+{id:"french_philosophy",name:"프랑스철학 전통",
+ blurb:"데카르트의 코기토에서 실존주의·해체·타자의 윤리까지, 명석함과 전복을 오가는 프랑스어권 철학의 계보.",
+ links:[
+  {id:"descartes",note:"코기토로 근대 프랑스 철학의 문을 엶"},
+  {id:"pascal",note:"이성의 한계와 마음의 논리로 응수"},
+  {id:"sartre",note:"무신론적 실존주의의 대변자"},
+  {id:"levinas",note:"타자의 얼굴에서 윤리를 재정초"},
+  {id:"ricoeur",note:"상징과 이야기의 해석학을 전개"},
+  {id:"foucault",note:"권력·지식의 계보학으로 제도를 해부"},
+  {id:"derrida",note:"해체로 전통 전체를 되물음"},
+ ]},
+{id:"frankfurt_school",name:"프랑크푸르트학파·비판이론",
+ blurb:"마르크스의 유산을 이어받아 근대 사회와 문화를 비판적으로 분석한 독일 프랑크푸르트발 사회철학 전통.",
+ links:[
+  {id:"marx",note:"비판이론의 이론적 원천"},
+  {id:"habermas",note:"2세대를 이끌며 의사소통행위이론으로 재구성"},
+ ]},
+{id:"british_empiricism",name:"영국 경험론",
+ blurb:"모든 지식이 경험에서 비롯된다는 원리로 근대 인식론의 한 축을 이룬 영어권 철학 전통.",
+ links:[
+  {id:"locke",note:"백지설로 경험론의 토대를 놓음"},
+  {id:"hume",note:"인과와 기적에 대한 회의로 극단까지 밀어붙임"},
+  {id:"james",note:"실용주의로 경험론적 정신을 미국에서 계승"},
+ ]},
+{id:"analytic_philosophy",name:"분석철학 기반",
+ blurb:"언어와 논리의 분석을 방법으로 삼는 영미 철학 전통. 20세기 후반 기독교 철학의 부흥이 이 무대에서 일어났다.",
+ links:[
+  {id:"wittgenstein",note:"언어 분석의 두 시대를 모두 연 원천"},
+  {id:"plantinga",note:"분석철학의 언어로 유신론을 복권"},
+ ]},
+{id:"psychoanalysis",name:"정신분석 전통",
+ blurb:"무의식의 발견에서 출발해 결별과 확장을 거듭하며 인간 이해와 목회상담에 깊은 흔적을 남긴 심리학 전통.",
+ links:[
+  {id:"freud",note:"무의식과 정신분석의 창시자"},
+  {id:"adler",note:"결별 후 개인심리학을 창시"},
+  {id:"jung",note:"결별 후 분석심리학으로 확장"},
+  {id:"erikson",note:"발달이론으로 사회적 차원을 더함"},
+  {id:"winnicott",note:"대상관계 이론으로 심화"},
+  {id:"frankl",note:"비판적으로 수용하며 로고테라피로 나아감"},
+ ]},
+{id:"humanistic_psychology",name:"인본주의 심리학",
+ blurb:"병리가 아닌 성장과 자아실현에 주목한 심리학의 '제3세력'. 목회상담 운동과 폭넓게 공명했다.",
+ links:[
+  {id:"rogers",note:"인간중심 상담으로 운동을 이끎"},
+  {id:"maslow",note:"욕구 위계와 절정경험으로 이론적 축을 세움"},
+  {id:"frankl",note:"의미 중심 치료로 인접 지평을 엶"},
+ ]},
+];
+
+/* ==========================================================
+   개념 네트워크: 저작 속 핵심 개념들이 여러 사상가를 어떻게 잇는지 보여준다.
+   links의 note는 그 사람이 이 개념을 어떻게 다뤘는지에 대한 짧은 한 줄 설명.
+   ========================================================== */
+const CONCEPTS = [
+{id:"logos",name:"로고스(말씀·이성)",
+ blurb:"헬라 철학의 '만물의 원리'라는 개념을 그리스도에게 적용해, 그리스도를 하나님의 이성이자 말씀으로 이해하는 사고 전통.",
+ links:[
+  {id:"justin",note:"로고스 개념으로 그리스도교와 헬라 철학의 다리를 놓음"},
+  {id:"clement_alex",note:"로고스를 참된 지식(그노시스)의 스승으로 제시"},
+  {id:"origen",note:"로고스 중심의 삼위일체 사변을 체계화"},
+  {id:"athanasius",note:"로고스의 성육신을 구원론의 중심에 둠"},
+  {id:"john_damascus",note:"동방 교부 전통 안에서 로고스 그리스도론을 정리"},
+ ]},
+{id:"grace",name:"은총",
+ blurb:"구원이 인간의 공로가 아니라 전적으로 하나님의 값없는 선물이라는 사상. 은총과 자연(이성)의 관계는 신학사 내내 재론된 주제다.",
+ links:[
+  {id:"augustine",note:"펠라기우스 반박을 통해 서방 은총론의 원천이 됨"},
+  {id:"aquinas",note:"'은총은 자연을 파괴하지 않고 완성한다'"},
+  {id:"luther",note:"'오직 은총으로'—이신칭의의 토대"},
+  {id:"calvin",note:"전적 타락과 절대적 은총을 강조"},
+  {id:"arminius",note:"저항 가능한 은총으로 논쟁을 촉발"},
+  {id:"kuyper",note:"교회 밖 문화에도 작동하는 일반은총 개념 제시"},
+  {id:"bavinck",note:"자연과 은총의 균형 잡힌 통합을 모색"},
+  {id:"barth",note:"그리스도 안에서의 은총의 승리를 선포"},
+ ]},
+{id:"original_sin",name:"원죄",
+ blurb:"인류 전체가 아담의 타락에 연루되어 있다는 교리. 근대 이후 심리학적 언어로도 재조명된다.",
+ links:[
+  {id:"augustine",note:"펠라기우스 논쟁 속에서 원죄론을 정식화"},
+  {id:"aquinas",note:"스콜라적으로 정교하게 체계화"},
+  {id:"edwards",note:"인류와 아담의 신학적 연합으로 변호"},
+  {id:"kierkegaard",note:"불안 개념으로 원죄를 심리학적으로 재조명"},
+  {id:"niebuhr",note:"죄의 불가피성을 현실주의 윤리의 전제로 삼음"},
+ ]},
+{id:"existentialism",name:"실존",
+ blurb:"보편적 본질이 아니라 개별자가 처한 구체적 실존을 사유의 출발점으로 삼는 흐름. 신학에도 깊이 스며들었다.",
+ links:[
+  {id:"kierkegaard",note:"미적·윤리적·종교적 실존의 세 단계를 그림"},
+  {id:"heidegger",note:"현존재의 실존론적 분석을 전개"},
+  {id:"sartre",note:"'실존이 본질에 앞선다'는 무신론적 실존주의"},
+  {id:"tillich",note:"실존의 물음과 계시의 응답을 잇는 상관관계 방법"},
+  {id:"bultmann",note:"신약을 실존론적으로 재해석(비신화화)"},
+  {id:"barth",note:"초기 '위기의 신학'에 실존적 색채가 짙음"},
+ ]},
+{id:"death_of_god",name:"신은 죽었다·세속화",
+ blurb:"전통적 유신론적 세계상이 더 이상 자명하지 않게 된 근현대의 정신사적 사건과 그 신학적 응답.",
+ links:[
+  {id:"nietzsche",note:"신의 죽음을 망치를 든 철학자의 목소리로 선포"},
+  {id:"feuerbach",note:"신 관념을 인간 소망의 투사로 읽어 선구적 비판을 가함"},
+  {id:"bonhoeffer",note:"'성인이 된 세상'에서 종교 없는 그리스도교를 구상"},
+  {id:"taylor",note:"세속화를 신앙 불가능이 아니라 조건 변화로 재정의"},
+  {id:"habermas",note:"'탈세속 사회'에서 종교의 공적 역할을 재평가"},
+ ]},
+{id:"unconscious",name:"무의식",
+ blurb:"의식이 접근할 수 없는 정신의 층위가 인간 행동과 신앙 경험을 깊이 규정한다는 통찰.",
+ links:[
+  {id:"freud",note:"억압된 소망의 자리로서의 무의식을 발견"},
+  {id:"jung",note:"개인을 넘어선 집단무의식과 원형을 제시"},
+  {id:"adler",note:"열등감의 보상 기제로 재해석"},
+  {id:"frankl",note:"'무의식의 하나님'—무의식적 종교성을 논함"},
+  {id:"boisen",note:"자신의 정신증을 '살아있는 인간 문서'로 성찰"},
+ ]},
+{id:"kenosis",name:"케노시스(자기비움)",
+ blurb:"빌립보서 2장의 '자기를 비워' 종의 형체를 취하신 그리스도의 자기비움에서 출발한, 하나님의 낮아지심에 대한 사유.",
+ links:[
+  {id:"moltmann",note:"십자가에서 함께 고난받으시는 하나님으로 발전시킴"},
+  {id:"bonhoeffer",note:"세상 속에서 연약해지신 하나님을 그림"},
+  {id:"torrance",note:"성육신 자체를 이미 시작된 화해로 이해"},
+  {id:"barth",note:"그리스도의 낮아지심과 높아지심의 변증법으로 다룸"},
+ ]},
+{id:"the_other",name:"타자",
+ blurb:"자아 중심의 철학 전통에 맞서, 나와 근본적으로 다른 타인과의 마주함에서 윤리와 주체성의 근원을 찾는 사유.",
+ links:[
+  {id:"levinas",note:"타자의 얼굴에서 윤리의 근원을 봄"},
+  {id:"ricoeur",note:"'타자로서의 자기 자신'—자기 정체성 자체를 재구성"},
+  {id:"sartre",note:"타자의 시선 앞에 선 대자존재를 분석"},
+ ]},
+{id:"hermeneutics",name:"해석학",
+ blurb:"텍스트(특히 성경)를 어떻게 이해하고 해석할 것인가에 대한 방법론적 성찰의 전통.",
+ links:[
+  {id:"schleiermacher",note:"저자의 의도 재구성을 목표로 근대 해석학을 창시"},
+  {id:"bultmann",note:"신화적 표현을 실존론적으로 해석(비신화화)"},
+  {id:"gadamer",note:"이해를 지평 융합의 역사적 사건으로 봄"},
+  {id:"ricoeur",note:"의심의 해석학과 회복의 해석학을 통합"},
+  {id:"heidegger",note:"해석학적 현상학으로 존재 물음에 접근"},
+ ]},
+{id:"genealogy_method",name:"계보학적 방법",
+ blurb:"어떤 개념이나 제도를 영원한 진리가 아니라 권력과 역사 속에서 형성된 우연한 산물로 폭로하는 비판적 역사 서술 방법.",
+ links:[
+  {id:"nietzsche",note:"원한 감정에서 비롯된 도덕의 계보를 추적"},
+  {id:"foucault",note:"광기·감옥·성 등 근대 제도의 계보학을 전개"},
+ ]},
+{id:"dialectic",name:"변증법",
+ blurb:"대립하는 두 항이 충돌하며 더 높은 단계로 지양되어 간다는 사유 방식, 또는 인간과 신 사이의 질적 차이를 강조하는 신학적 방법.",
+ links:[
+  {id:"hegel",note:"정신의 자기 전개를 변증법적으로 서술"},
+  {id:"marx",note:"헤겔의 변증법을 물질적 역사에 적용"},
+  {id:"kierkegaard",note:"헤겔의 체계에 반발하며 실존적 역설을 앞세움"},
+  {id:"barth",note:"초기 '변증법적 신학'으로 하나님과 인간의 절대적 차이를 선언"},
+ ]},
+{id:"the_one",name:"일자(一者)",
+ blurb:"모든 존재가 궁극적으로 하나의 근원에서 흘러나오고 다시 그리로 돌아간다는 신플라톤주의적 형이상학.",
+ links:[
+  {id:"plotinus",note:"일자로부터의 유출 사상을 체계화"},
+  {id:"augustine",note:"신플라톤주의를 그리스도교 신학에 흡수"},
+  {id:"eckhart",note:"영혼의 근저에서 하나님과의 합일을 사유"},
+  {id:"gregory_nyssa",note:"무한하신 하나님을 향한 끝없는 전진으로 발전시킴"},
+ ]},
+{id:"mystical_union",name:"신비적 합일",
+ blurb:"영혼이 사랑과 관상을 통해 하나님과 하나가 되어가는 신비신학의 전통.",
+ links:[
+  {id:"bernard",note:"아가서를 그리스도와 영혼의 사랑으로 풀어냄"},
+  {id:"eckhart",note:"영혼의 근저에서 하나님이 태어나신다고 선포"},
+  {id:"bonaventure",note:"정신이 하나님께 이르는 단계를 그림"},
+  {id:"gregory_nyssa",note:"에펙타시스(끝없는 전진)로 신비의 길을 제시"},
+  {id:"tillich",note:"'존재의 근저'이신 하나님과의 만남을 논함"},
+ ]},
+{id:"justification",name:"이신칭의",
+ blurb:"인간이 행위가 아니라 오직 믿음으로 하나님 앞에 의롭다 인정받는다는 종교개혁의 핵심 교리.",
+ links:[
+  {id:"luther",note:"면죄부 논쟁 속에서 재발견하며 종교개혁을 촉발"},
+  {id:"melanchthon",note:"최초의 개신교 조직신학으로 체계화"},
+  {id:"calvin",note:"개혁신학 안에서 정교하게 다듬음"},
+  {id:"edwards",note:"대각성 운동의 설교 속에서 되살림"},
+  {id:"wesley",note:"칭의에 이은 성화의 은총을 강조"},
+  {id:"barth",note:"20세기 언어로 다시 진술"},
+ ]},
+{id:"predestination",name:"예정론",
+ blurb:"구원이 인간의 선택 이전에 하나님의 영원한 작정에 근거한다는 교리를 둘러싼 오랜 논쟁.",
+ links:[
+  {id:"augustine",note:"은총의 절대적 우선성에서 예정 사상의 씨앗을 놓음"},
+  {id:"calvin",note:"이중예정론으로 체계화"},
+  {id:"arminius",note:"조건적 선택으로 수정을 시도해 논쟁을 촉발"},
+  {id:"edwards",note:"칼뱅주의 예정론을 철학적으로 변호"},
+  {id:"knox",note:"스코틀랜드 신앙고백에 예정 교리를 반영"},
+ ]},
+{id:"kingdom_of_god",name:"하나님 나라",
+ blurb:"예수의 선포 중심에 있던 '하나님 나라'를 각 시대 신학이 어떻게 재해석했는가의 역사.",
+ links:[
+  {id:"ritschl",note:"형이상학을 걷어내고 윤리적 가치로 재해석"},
+  {id:"harnack",note:"복음의 핵심을 하나님 아버지 되심과 사랑으로 압축"},
+  {id:"bultmann",note:"실존론적 결단의 사건으로 재해석"},
+  {id:"moltmann",note:"희망의 종말론으로 미래에서 현재를 비추게 함"},
+ ]},
+{id:"eschatology",name:"종말론",
+ blurb:"역사의 끝과 완성에 대한 신학적 성찰. 20세기 들어 신학 전체의 중심 주제로 부상했다.",
+ links:[
+  {id:"vos",note:"구속사의 점진적 전개 속 종말론을 정초"},
+  {id:"moltmann",note:"종말론을 신학의 서론으로 격상시킴"},
+  {id:"pannenberg",note:"역사 전체를 종말로부터 조명"},
+  {id:"bultmann",note:"실현된 종말론을 둘러싼 논쟁의 중심에 섬"},
+  {id:"barth",note:"교회교의학 곳곳에 종말론적 유보를 새김"},
+ ]},
+{id:"natural_theology",name:"자연신학",
+ blurb:"특별 계시(성경) 없이도 이성이나 자연을 통해 하나님에 대한 지식에 이를 수 있는가를 묻는 신학적 논쟁.",
+ links:[
+  {id:"aquinas",note:"다섯 가지 신 존재 논증을 제시"},
+  {id:"calvin",note:"제한적으로만 인정(sensus divinitatis)"},
+  {id:"brunner",note:"인간에게 남은 '접촉점'을 옹호"},
+  {id:"barth",note:"'단호코 아니다'—자연신학을 전면 거부"},
+  {id:"kuyper",note:"일반은총 개념으로 다른 방식의 답을 제시"},
+ ]},
+{id:"theodicy",name:"신정론(변신론)",
+ blurb:"선하고 전능하신 하나님과 세상의 악·고통이 어떻게 양립하는가를 다루는 오랜 신학·철학적 물음.",
+ links:[
+  {id:"leibniz",note:"'가능한 최선의 세계'로 낙관주의적 답을 제시"},
+  {id:"augustine",note:"악을 선의 결핍으로 보아 논의의 토대를 놓음"},
+  {id:"plantinga",note:"자유의지 변론으로 논리적 문제에 답함"},
+  {id:"moltmann",note:"설명 대신 '함께 고난받으시는 하나님'으로 응답"},
+ ]},
+{id:"liberation",name:"해방과 사회정의",
+ blurb:"신앙이 개인 구원을 넘어 억압받는 이들의 사회적 해방과 어떻게 연결되는가에 대한 신학적·철학적 성찰.",
+ links:[
+  {id:"marx",note:"계급 억압 구조를 폭로하는 이론적 틀을 제공"},
+  {id:"gutierrez",note:"가난한 자의 우선적 선택을 신학의 중심에 둠"},
+  {id:"niebuhr",note:"기독교 현실주의로 사회정의의 조건을 분석"},
+  {id:"kuyper",note:"영역주권으로 그리스도인의 사회 참여를 다른 각도에서 정당화"},
+ ]},
+{id:"self_actualization",name:"자아실현",
+ blurb:"인간에게는 결핍을 채우는 것을 넘어 자신의 잠재력을 온전히 실현하려는 성장 지향이 있다는 인본주의 심리학의 통찰.",
+ links:[
+  {id:"maslow",note:"욕구 위계의 정점으로 자아실현을 제시"},
+  {id:"rogers",note:"'충분히 기능하는 인간'이라는 되어가는 과정으로 그림"},
+  {id:"jung",note:"개성화 과정으로 유사한 통찰에 도달"},
+ ]},
+{id:"developmental_stages",name:"발달단계",
+ blurb:"인간의 심리가 일생에 걸쳐 일정한 단계를 거치며 발달한다는 이론적 틀.",
+ links:[
+  {id:"erikson",note:"심리사회적 8단계 이론으로 확장"},
+  {id:"freud",note:"심리성적 발달단계로 토대를 놓음"},
+  {id:"boisen",note:"위기 경험을 영적 성장의 계기로 성찰"},
+ ]},
+{id:"logotherapy_meaning",name:"의미(로고테라피)",
+ blurb:"쾌락이나 권력이 아니라 '의미를 향한 의지'가 인간의 근본 동기라는 통찰.",
+ links:[
+  {id:"frankl",note:"수용소 체험에서 로고테라피를 창시"},
+  {id:"maslow",note:"절정경험 연구로 유사한 지평에 다다름"},
+  {id:"boisen",note:"고난 속에서 의미를 찾는 목회신학적 성찰과 공명"},
+ ]},
+{id:"reformed_epistemology",name:"개혁주의 인식론",
+ blurb:"신 존재에 대한 믿음이 다른 증거에 의존하지 않고도 정당할 수 있다는 개혁신학 전통의 인식론.",
+ links:[
+  {id:"plantinga",note:"현대 분석철학의 언어로 정식화"},
+  {id:"kuyper",note:"신칼뱅주의적 인식론으로 선구적 통찰을 제공"},
+  {id:"calvin",note:"'신적 감각(sensus divinitatis)' 개념을 제시"},
+ ]},
+{id:"historical_criticism",name:"역사비평",
+ blurb:"성경을 역사적 문헌으로서 비판적으로 분석하는 근대적 연구 방법.",
+ links:[
+  {id:"spinoza",note:"성경을 역사적 문헌으로 다루는 선구적 시도"},
+  {id:"harnack",note:"교리사에 비판적 방법을 전면 적용"},
+  {id:"bultmann",note:"양식비평으로 복음서 형성사를 규명"},
+  {id:"vos",note:"비평에 맞서 구속사적 대안을 제시"},
+ ]},
+{id:"ontological_argument",name:"존재론적 신 증명",
+ blurb:"신의 개념 자체로부터 그 존재를 이끌어내려는 독특한 철학적 논증 전통.",
+ links:[
+  {id:"anselm",note:"'더 큰 것을 생각할 수 없는 존재'로 원형을 제시"},
+  {id:"descartes",note:"완전한 존재 관념에서 신 존재를 다시 이끌어냄"},
+  {id:"plantinga",note:"양상논리로 현대적으로 재정식화"},
+ ]},
+{id:"cogito_doubt",name:"코기토·방법적 회의",
+ blurb:"모든 것을 의심한 끝에 의심하는 자기 자신의 존재만은 확실하다는 근대 인식론의 출발점.",
+ links:[
+  {id:"descartes",note:"방법적 회의 끝에 코기토를 정식화"},
+  {id:"augustine",note:"'내가 속고 있다면 나는 존재한다'는 통찰로 앞서 예비함"},
+  {id:"husserl",note:"판단중지(에포케)로 현상학적으로 계승"},
+ ]},
+{id:"object_relations",name:"대상관계·중간대상",
+ blurb:"인간의 자아가 초기 양육자와의 관계 경험 속에서 형성된다는 정신분석적 통찰.",
+ links:[
+  {id:"winnicott",note:"중간대상과 '충분히 좋은 어머니' 개념을 제시"},
+  {id:"freud",note:"대상관계 이론의 정신분석적 토대를 놓음"},
+ ]},
+{id:"symbol_theology",name:"상징",
+ blurb:"신앙의 언어가 문자적 정보 전달이 아니라 상징을 통한 참여의 언어라는 통찰.",
+ links:[
+  {id:"tillich",note:"신앙을 상징을 통한 궁극적 관심의 표현으로 봄"},
+  {id:"ricoeur",note:"상징이 사유를 촉발한다는 해석학을 전개"},
+  {id:"jung",note:"종교적 상징을 원형의 표현으로 분석"},
+ ]},
+{id:"creation_ecology",name:"창조·생태신학",
+ blurb:"창조 세계를 하나님의 피조물이자 성령이 거하시는 공간으로 새롭게 조명하는 신학적 흐름.",
+ links:[
+  {id:"basil",note:"헥사메론 강해로 창조의 신학적 의미를 풀어냄"},
+  {id:"ambrose",note:"같은 제목으로 창조를 강해"},
+  {id:"moltmann",note:"생태 위기에 응답하는 창조론을 전개"},
+  {id:"bavinck",note:"계시와 자연의 조화 속에서 창조를 다룸"},
+ ]},
+];
+
+/* ==========================================================
+   역사적 사건 레이어: 사상의 물길을 바꾼 사건들.
+   desc는 "이 사건이 사상사에 왜 중요한가"에 초점.
+   ========================================================== */
+const EVENTS=[
+{y:313,name:"밀라노 칙령",desc:"콘스탄티누스가 그리스도교를 공인했다. 박해받던 변증의 신학에서 제국 공인 종교의 신학으로 — 교회가 처음으로 '공적 신학'을 요구받기 시작한 전환점이다."},
+{y:325,name:"니케아 공의회",desc:"아리우스 논쟁을 다루기 위해 소집된 최초의 보편 공의회. '성자는 성부와 동일본질(호모우시오스)'이라는 고백이 확정되며, 아타나시우스가 평생 싸울 전선이 그어졌다."},
+{y:381,name:"콘스탄티노플 공의회",desc:"니케아 신앙을 재확인하고 성령의 신성을 고백했다. 갑바도기아 교부들(바실리우스·두 그레고리우스)의 삼위일체 신학이 결실을 맺은 자리다."},
+{y:451,name:"칼케돈 공의회",desc:"그리스도의 신성과 인성이 '혼합도 분리도 없이' 한 위격 안에 있다고 고백했다. 이후 모든 그리스도론 논의가 이 울타리 안팎에서 벌어진다."},
+{y:476,name:"서로마 제국 멸망",desc:"제국이 무너지자 아우구스티누스의 『신국론』이 예언서처럼 읽히기 시작했다. 이후 천 년간 서방에서 신학을 보존하고 전달한 것은 수도원이었다."},
+{y:1054,name:"동서 교회 대분열",desc:"로마와 콘스탄티노플이 서로를 파문했다. 서방(라틴) 신학과 동방(헬라) 신학이 각자의 길을 걷게 된 갈림길 — 이 지도의 이후 흐름이 서방 중심인 이유이기도 하다."},
+{y:1150,name:"대학의 탄생",desc:"파리·볼로냐·옥스퍼드에 대학이 세워지며 신학이 수도원을 나와 '학문'이 되었다. 스콜라 신학(롬바르두스의 『명제집』, 아퀴나스의 『신학대전』)은 이 강의실의 산물이다."},
+{y:1453,name:"콘스탄티노플 함락",desc:"비잔틴 제국이 무너지며 헬라어 학자들과 사본들이 서방으로 쏟아져 들어왔다. 르네상스 인문주의와 에라스무스의 헬라어 신약 편집의 토양이 되었다."},
+{y:1455,name:"구텐베르크 인쇄 성경",desc:"활판 인쇄술이 성경을 대량 복제 가능하게 만들었다. 반세기 뒤 루터의 95개조가 몇 주 만에 유럽 전역에 퍼진 것은 이 기술 덕분이다 — 종교개혁의 숨은 엔진."},
+{y:1517,name:"95개조 반박문",desc:"비텐베르크 성문에 붙은 토론 제안문이 종교개혁의 도화선이 되었다. '오직 성경, 오직 은총, 오직 믿음'의 시대가 열린다."},
+{y:1545,name:"트리엔트 공의회",desc:"로마 가톨릭이 종교개혁에 응답한 공의회(~1563). 칭의·성례·전통에 대한 가톨릭 교리를 확정하며 이후 400년간의 개신교-가톨릭 전선을 그었다."},
+{y:1618,name:"도르트 회의",desc:"아르미니우스주의 논쟁을 다루기 위해 열린 국제 개혁파 회의(~1619). 칼뱅주의 5대 교리(튤립, TULIP)가 여기서 정식화되었다 — 예정론 논쟁의 분수령."},
+{y:1646,name:"웨스트민스터 신앙고백",desc:"영국 청교도 혁명기에 작성된 개혁파 신앙의 표준문서. 장로교회(한국 장로교 포함)의 교리적 정체성이 지금까지 이 문서 위에 서 있다."},
+{y:1789,name:"프랑스 혁명",desc:"'이성'의 이름으로 왕정과 교회의 권위가 무너졌다. 계몽주의가 거리로 나온 사건 — 이후 신학은 '근대성 앞에서 신앙을 어떻게 말할 것인가'를 피할 수 없게 된다."},
+{y:1859,name:"『종의 기원』 출간",desc:"다윈의 진화론이 창조 이해와 인간의 지위에 근본 질문을 던졌다. 19세기 후반 신학과 과학의 관계 논쟁, 그리고 성서 해석 논쟁의 기폭제가 되었다."},
+{y:1914,name:"제1차 세계대전",desc:"'기독교 문명' 유럽이 스스로를 도살했다. 인간 진보를 낙관하던 자유주의 신학이 설 자리를 잃었고 — 그 폐허에서 바르트의 『로마서 강해』(1919)가 터져 나온다."},
+{y:1934,name:"바르멘 선언",desc:"나치에 굴복한 독일 국가교회에 맞서 고백교회가 '교회의 유일한 주는 그리스도'라 선언했다. 바르트가 초안을 썼고, 본회퍼가 그 길을 순교로 걸었다."},
+{y:1945,name:"아우슈비츠와 종전",desc:"홀로코스트 이후 '전능하시고 선하신 하나님'을 말하는 일 자체가 문제가 되었다. 몰트만의 '십자가에 달리신 하나님', 레비나스의 타자 윤리가 이 물음에서 태어났다."},
+{y:1962,name:"제2차 바티칸 공의회",desc:"로마 가톨릭이 현대 세계와의 대화로 방향을 튼 공의회(~1965). 자국어 미사, 교회일치운동, 종교 간 대화의 문이 열렸다 — 한스 큉이 최연소 신학 자문으로 참여했다."},
+{y:1974,name:"로잔 언약",desc:"세계 복음주의가 전도와 사회적 책임을 함께 껴안은 선언. 해방신학의 도전(구티에레스, 1971)에 대한 복음주의권의 응답이기도 하다."},
+];
+
+/* 시대 구분 */
+const ERAS=[
+  {name:"교부 시대",from:30,to:590},
+  {name:"중세",from:590,to:1500},
+  {name:"종교개혁·근세",from:1500,to:1650},
+  {name:"근대",from:1650,to:1900},
+  {name:"현대",from:1900,to:2030},
+];
+const START=20, END=2032, NOW=2026;
+const CATS={th:{label:"신학자",color:"var(--th)",raw:"#d9a441"},
+            ph:{label:"철학자",color:"var(--ph)",raw:"#5b8dd6"},
+            ps:{label:"심리학자",color:"var(--ps)",raw:"#c65b6e"}};
+
+/* 생몰연대 표기: 전승/추정 연대는 'c.'(circa) 접두어로 정직하게 구분 */
+function yearsText(f){ return `${f.approx?'c. ':''}${f.b}–${f.d??'현재'}`; }
+
+/* ───────── 상태 ───────── */
+const IS_COARSE = matchMedia('(pointer:coarse)').matches;  /* 터치 기기 여부 */
+const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; /* 모션 감소 설정 존중 */
+let eventsOn = true;                    /* 역사적 사건 레이어 on/off */
+let fontStep = 0;                       /* 0 보통 / 1 크게 / 2 아주 크게 */
+const FONT_BOOST = [1, 1.15, 1.34];     /* 인물 막대 안 이름 폰트에도 반영 */
+const BAR_H = IS_COARSE ? 30 : 25;                          /* CSS의 .bar 높이와 일치 */
+let pxPerYear = window.innerWidth < 760 ? 1.0 : 1.35;       /* 좁은 화면은 처음부터 넓게 보이도록 */
+let visible = {th:true, ph:true, ps:true};
+let collapsed = {th:false, ph:false, ps:false};
+let selectedId = null;
+let traceMode = false;         /* false = 직접 영향만, true = 전체 계보 추적 */
+let activeConcept = null;      /* 현재 열려있는 "개념" */
+let activeSchool = null;       /* 현재 열려있는 "학파·전통" (개념·인물 선택과 상호 배타적) */
+const TRACE_DEPTH = 6;
+const byId = Object.fromEntries(FIGURES.map(f=>[f.id,f]));
+/* 존재하지 않는 id 참조 정리 */
+FIGURES.forEach(f=>{ f.inf = f.inf.filter(x=> byId[Array.isArray(x)?x[0]:x]); });
+CONCEPTS.forEach(c=>{ c.links = c.links.filter(l=>byId[l.id]); });
+SCHOOLS.forEach(s=>{ s.links = s.links.filter(l=>byId[l.id]); });
+
+const canvas=document.getElementById('canvas');
+const scroller=document.getElementById('scroller');
+const svg=document.getElementById('links');
+const tip=document.getElementById('tip');
+const panel=document.getElementById('panel');
+const hint=document.getElementById('hint');
+const headerEl=document.querySelector('header');
+
+/* 헤더 실제 높이에 맞춰 타임라인 영역 높이를 계산 (모바일에서 헤더가 두 줄이 되어도 안전) */
+function syncHeaderH(){
+  document.documentElement.style.setProperty('--header-h',(headerEl.offsetHeight+12)+'px');
+}
+window.addEventListener('resize',syncHeaderH);
+window.addEventListener('orientationchange',()=>setTimeout(syncHeaderH,120));
+
+const x = y => (y-START)*pxPerYear + 30;
+
+/* 막대 최소 폭 & 레인 간격 (이름은 이제 항상 칸 '안'에 폰트를 줄여 넣는다) */
+const MIN_BAR_PX = 30, LANE_GAP = 10;
+const MIN_FONT = 6.5, MAX_FONT = 12;
+
+/* 텍스트가 주어진 폭에 맞도록 폰트 크기를 계산 (canvas measureText 기반) */
+const _measureCanvas=document.createElement('canvas');
+const _mctx=_measureCanvas.getContext('2d');
+const _fontFamily=`'Apple SD Gothic Neo','Malgun Gothic',-apple-system,'Segoe UI',sans-serif`;
+function fitFontSize(text, maxWidth){
+  const base=20;
+  _mctx.font=`600 ${base}px ${_fontFamily}`;
+  const baseW=_mctx.measureText(text).width || 1;
+  let size = maxWidth/baseW*base;
+  const bf=FONT_BOOST[fontStep];
+  return Math.max(MIN_FONT*bf, Math.min(MAX_FONT*bf, size));
+}
+
+/* ───────── 레인 배치 ───────── */
+function packLanes(figs){
+  const lanes=[];
+  const sorted=[...figs].sort((a,b)=>a.b-b.b);
+  const placed=new Map();
+  sorted.forEach(f=>{
+    const startX=x(f.b);
+    const endX=Math.max(x(f.d??NOW), startX+MIN_BAR_PX)+LANE_GAP;
+    let li=lanes.findIndex(end=>end<startX);
+    if(li===-1){lanes.push(endX);li=lanes.length-1;}
+    else lanes[li]=endX;
+    placed.set(f.id,li);
+  });
+  return {placed, count:lanes.length};
+}
+
+/* ───────── 렌더링 ───────── */
+const LANE_H = IS_COARSE ? 40 : 34, SECT_GAP=46, TOP=70;
+let geo={};   /* id → {cx1,cx2,cy} 선 그리기용 */
+
+function render(){
+  canvas.querySelectorAll('.bar,.axis,.sect-wrap,.era-col,.evline,.evlabel').forEach(e=>e.remove());
+  svg.innerHTML='';
+  geo={};
+
+  const width = x(END)+240;
+
+  /* 축 */
+  const axis=document.createElement('div');
+  axis.className='axis'; axis.style.width=width+'px';
+  for(let y=100;y<=2000;y+=100){
+    const t=document.createElement('div');t.className='tick';t.style.left=x(y)+'px';t.textContent=y;
+    const l=document.createElement('div');l.className='tickline';l.style.left=x(y)+'px';
+    axis.append(t,l);
+  }
+  ERAS.forEach(e=>{
+    const el=document.createElement('div');el.className='era-label';
+    el.style.left=x(e.from)+'px';el.style.width=(x(e.to)-x(e.from))+'px';
+    el.textContent=e.name;axis.appendChild(el);
+  });
+  canvas.prepend(axis);
+
+  /* 시대 배경 열 */
+  ERAS.forEach((e,i)=>{
+    if(i%2===0)return;
+    const col=document.createElement('div');col.className='era-col';
+    col.style.left=x(e.from)+'px';col.style.width=(x(e.to)-x(e.from))+'px';
+    canvas.appendChild(col);
+  });
+
+  /* 역사적 사건 마커: 세로 점선 + 알약 라벨 (겹침 방지를 위해 두 줄로 지그재그 배치) */
+  if(eventsOn){
+    EVENTS.forEach((ev,i)=>{
+      const line=document.createElement('div');
+      line.className='evline';line.style.left=x(ev.y)+'px';
+      canvas.appendChild(line);
+      const lab=document.createElement('div');
+      lab.className='evlabel';lab.style.left=x(ev.y)+'px';
+      lab.style.top=(64+(i%2)*26)+'px';
+      lab.tabIndex=0;lab.setAttribute('role','button');
+      lab.setAttribute('aria-label',`역사적 사건: ${ev.y}년 ${ev.name}`);
+      lab.innerHTML=`<span class="evy">${ev.y}</span>${ev.name}`;
+      const open=()=>openEventPanel(ev);
+      lab.addEventListener('click',e=>{e.stopPropagation();open();});
+      lab.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();open();} });
+      canvas.appendChild(lab);
+    });
+  }
+
+  /* 카테고리 섹션별 배치 */
+  let yCursor=TOP;
+  ["th","ph","ps"].forEach(cat=>{
+    if(!visible[cat])return;
+    const figs=FIGURES.filter(f=>f.cat===cat);
+    const isCollapsed=collapsed[cat];
+
+    /* 가로 스크롤 중에도 "신학자/철학자/심리학자" 라벨이 화면에 붙어있도록,
+       캔버스 전체 너비의 투명 래퍼 안에 sticky 라벨을 넣는다.
+       (래퍼: 세로 위치만 고정 / 내부 라벨: CSS position:sticky로 가로 위치 고정) */
+    const hWrap=document.createElement('div');
+    hWrap.className='sect-wrap';
+    hWrap.style.position='absolute';hWrap.style.top=yCursor+'px';hWrap.style.left='0';
+    hWrap.style.width=width+'px';hWrap.style.height='30px';hWrap.style.pointerEvents='none';
+    const h=document.createElement('div');
+    h.className='sect-header';h.style.pointerEvents='auto';
+    h.tabIndex=0;h.setAttribute('role','button');
+    h.setAttribute('aria-label',`${CATS[cat].label} 섹션 ${isCollapsed?'펼치기':'접기'}`);
+    h.innerHTML=`<span class="swatch" style="background:${CATS[cat].raw}"></span>${CATS[cat].label}`+
+      `<span class="count">${figs.length}명 · ${isCollapsed?'펼치기 ▸':'접기 ▾'}</span>`;
+    h.onclick=()=>{ collapsed[cat]=!collapsed[cat]; render(); };
+    h.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h.click();} });
+    hWrap.appendChild(h);
+    canvas.appendChild(hWrap);
+    yCursor+=32;
+
+    if(isCollapsed){ yCursor+=8; return; }
+
+    const {placed,count}=packLanes(figs);
+    figs.forEach(f=>{
+      const lane=placed.get(f.id);
+      const cy=yCursor+lane*LANE_H;
+      const bx=x(f.b), ex=x(f.d??NOW);
+      const w=Math.max(ex-bx, MIN_BAR_PX);
+      const bar=document.createElement('div');
+      bar.className=`bar cat-${cat}`+(f.d==null?' living':'')+(f.approx?' approx':'');
+      bar.style.left=bx+'px';bar.style.top=cy+'px';bar.style.width=w+'px';
+      bar.dataset.id=f.id;
+      bar.tabIndex=0;
+      bar.setAttribute('role','button');
+      bar.setAttribute('aria-label',`${f.name}, ${yearsText(f)}, ${CATS[cat].label}`);
+      const availW = Math.max(w-18, 8);   /* 좌우 패딩(9px×2) 감안한 실사용 폭 */
+      const fs = fitFontSize(f.name, availW);
+      bar.innerHTML = `<span class="inner" style="font-size:${fs}px">${f.name}</span>`;
+      /* 저작 점 (커스텀 툴팁 + 클릭하면 해당 저작이 패널에서 펼쳐짐) */
+      f.works.forEach((w,widx)=>{
+        if(w.y<f.b||w.y>(f.d??NOW)+2)return;
+        const d=document.createElement('span');
+        d.className='workdot';d.style.left=(x(w.y)-bx-4)+'px';
+        d.addEventListener('mouseenter',ev=>{ev.stopPropagation();showWorkTip(ev,w.y,w.t,f.name);});
+        d.addEventListener('mousemove',ev=>{ev.stopPropagation();showWorkTip(ev,w.y,w.t,f.name);});
+        d.addEventListener('mouseleave',ev=>{ev.stopPropagation();tip.style.display='none';});
+        d.addEventListener('click',ev=>{
+          ev.stopPropagation();
+          select(f.id,true);
+          requestAnimationFrame(()=>{
+            const li=panel.querySelector(`.worklitem[data-idx="${widx}"]`);
+            if(li){ li.classList.add('open'); li.scrollIntoView({block:'center',behavior:SMOOTH}); }
+          });
+        });
+        bar.appendChild(d);
+      });
+      bar.addEventListener('click',ev=>{ev.stopPropagation();select(f.id);});
+      bar.addEventListener('mousemove',ev=>showTip(ev,f));
+      bar.addEventListener('mouseleave',()=>tip.style.display='none');
+      bar.addEventListener('keydown',ev=>{
+        if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(f.id,true);}
+      });
+      bar.addEventListener('focus',ev=>showTip(ev,f));
+      canvas.appendChild(bar);
+      geo[f.id]={x1:bx,x2:bx+w,cy:cy+BAR_H/2};
+    });
+    yCursor += count*LANE_H + SECT_GAP;
+  });
+
+  const height=Math.max(yCursor+60, 500);
+  canvas.style.width=width+'px';
+  canvas.style.height=height+'px';
+  svg.setAttribute('width',width);svg.setAttribute('height',height);
+  svg.style.width=width+'px';svg.style.height=height+'px';
+
+  if(selectedId && byId[selectedId] && visible[byId[selectedId].cat] && !collapsed[byId[selectedId].cat]) drawLinks(selectedId);
+  else if(activeConcept) drawConceptLinks(activeConcept);
+  else if(activeSchool) drawSchoolLinks(activeSchool);
+  else { canvas.classList.remove('dimmed'); }
+}
+
+/* ───────── 영향 관계 선 ───────── */
+function infList(f){ return f.inf.map(x=>Array.isArray(x)?{id:x[0],note:x[1]}:{id:x,note:""}); }
+function influencedBy(id){ return infList(byId[id]); }               /* id에게 영향을 준 사람들 */
+function influenceTo(id){                                             /* id가 영향을 준 사람들 */
+  const out=[];
+  FIGURES.forEach(f=>infList(f).forEach(r=>{ if(r.id===id) out.push({id:f.id,note:r.note}); }));
+  return out;
+}
+function isCrit(note){ return /반발|비판|결별|논쟁/.test(note); }
+
+/* 두 막대(사각형)의 상대적 위치를 보고 서로 겹치지 않는 가장 깔끔한 연결점을 고른다.
+   가로로 겹치지 않으면 좌/우 모서리끼리, 가로로 겹치면(생몰 기간이 겹치는 동시대 인물) 위/아래 모서리끼리 잇는다 */
+const BAR_HALF_H = BAR_H/2;
+function bestAnchors(s,t){
+  if(s.x2<=t.x1) return {ax:s.x2, ay:s.cy, bx:t.x1, by:t.cy, vertical:false};
+  if(t.x2<=s.x1) return {ax:s.x1, ay:s.cy, bx:t.x2, by:t.cy, vertical:false};
+  const overlapL=Math.max(s.x1,t.x1), overlapR=Math.min(s.x2,t.x2);
+  const mx=(overlapL+overlapR)/2;
+  if(s.cy<=t.cy) return {ax:mx, ay:s.cy+BAR_HALF_H, bx:mx, by:t.cy-BAR_HALF_H, vertical:true};
+  return {ax:mx, ay:s.cy-BAR_HALF_H, bx:mx, by:t.cy+BAR_HALF_H, vertical:true};
+}
+
+function curve(s,t,cls,opacity=1){
+  const {ax,ay,bx,by,vertical}=bestAnchors(s,t);
+  const d = vertical
+    ? `M ${ax} ${ay} C ${ax} ${(ay+by)/2}, ${bx} ${(ay+by)/2}, ${bx} ${by}`
+    : `M ${ax} ${ay} C ${(ax+bx)/2} ${ay}, ${(ax+bx)/2} ${by}, ${bx} ${by}`;
+  const glow=document.createElementNS('http://www.w3.org/2000/svg','path');
+  glow.setAttribute('d',d);
+  glow.setAttribute('class','glowcopy '+cls);
+  glow.style.opacity=opacity*0.85;
+  glowLayer.appendChild(glow);
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',d);
+  p.setAttribute('class','crisp '+cls);
+  if(!cls.includes('concept') && !cls.includes('school')) p.setAttribute('marker-end', cls.includes('crit')?'url(#arrCrit)':(cls.includes('in')?'url(#arrIn)':'url(#arrOut)'));
+  p.style.opacity=opacity;
+  crispLayer.appendChild(p);
+}
+
+/* 여러 단계 영향 체인 추적 (BFS): 조상 방향(in)과 후예 방향(out)을 각각 depth 제한까지 탐색
+   허브 인물(연결이 아주 많은 인물)에서 렌더링이 느려지지 않도록 방향별 최대 개수를 둔다
+   반환값의 inDepths/outDepths: 각 인물이 선택된 인물로부터 몇 단계 떨어져 있는지 (목록 뷰에 사용) */
+const MAX_TRACE_PER_DIR = 55;
+function traceLineage(id, maxDepth){
+  const edges=[];
+  const seenIn=new Set([id]), seenOut=new Set([id]);
+  const inDepths=new Map(), outDepths=new Map();
+  let frontier=[id], depth=0;
+  while(frontier.length && depth<maxDepth && edges.length<MAX_TRACE_PER_DIR){
+    depth++;
+    const next=[];
+    frontier.forEach(cur=>influencedBy(cur).forEach(r=>{
+      if(edges.filter(e=>e.dir==='in').length>=MAX_TRACE_PER_DIR)return;
+      edges.push({a:r.id,b:cur,dir:'in',note:r.note,depth});
+      if(!seenIn.has(r.id)){seenIn.add(r.id);inDepths.set(r.id,depth);next.push(r.id);}
+    }));
+    frontier=next;
+  }
+  frontier=[id];depth=0;
+  const inCount=edges.length;
+  while(frontier.length && depth<maxDepth && (edges.length-inCount)<MAX_TRACE_PER_DIR){
+    depth++;
+    const next=[];
+    frontier.forEach(cur=>influenceTo(cur).forEach(r=>{
+      if((edges.length-inCount)>=MAX_TRACE_PER_DIR)return;
+      edges.push({a:cur,b:r.id,dir:'out',note:r.note,depth});
+      if(!seenOut.has(r.id)){seenOut.add(r.id);outDepths.set(r.id,depth);next.push(r.id);}
+    }));
+    frontier=next;
+  }
+  return {edges, inDepths, outDepths};
+}
+
+let glowLayer, crispLayer;   /* curve()가 참조하는 두 개의 SVG 레이어: 블러 사본 / 크리스프 원본 */
+
+function initSvgLayers(withMarkers){
+  const markers = withMarkers ? `
+    <marker id="arrIn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--line-in)"/></marker>
+    <marker id="arrOut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--line-out)"/></marker>
+    <marker id="arrCrit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--line-crit)"/></marker>` : '';
+  svg.innerHTML=`<defs>${markers}
+    <filter id="glowBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <g id="glowLayer" filter="url(#glowBlur)"></g>
+  <g id="crispLayer"></g>`;
+  glowLayer=svg.querySelector('#glowLayer');
+  crispLayer=svg.querySelector('#crispLayer');
+}
+
+function clearBarStates(){
+  document.querySelectorAll('.bar').forEach(b=>b.classList.remove('selected','related-in','related-out','concept-link','school-link'));
+}
+
+function drawLinks(id){
+  initSvgLayers(true);
+  const g=geo[id]; if(!g)return;
+  canvas.classList.add('dimmed');
+  clearBarStates();
+  const selBar=document.querySelector(`.bar[data-id="${id}"]`);
+  selBar&&selBar.classList.add('selected');
+
+  if(!traceMode){
+    influencedBy(id).forEach(r=>{
+      const s=geo[r.id]; if(!s)return;
+      curve(s,g,'in'+(isCrit(r.note)?' crit':''));
+      const b=document.querySelector(`.bar[data-id="${r.id}"]`);b&&b.classList.add('related-in');
+    });
+    influenceTo(id).forEach(r=>{
+      const t=geo[r.id]; if(!t)return;
+      curve(g,t,'out'+(isCrit(r.note)?' crit':''));
+      const b=document.querySelector(`.bar[data-id="${r.id}"]`);b&&b.classList.add('related-out');
+    });
+  } else {
+    traceLineage(id, TRACE_DEPTH).edges.forEach(e=>{
+      const s=geo[e.a], t=geo[e.b]; if(!s||!t)return;
+      const opacity=Math.max(0.25, 1-(e.depth-1)*0.22);
+      curve(s,t, e.dir+(isCrit(e.note)?' crit':''), opacity);
+      const ba=document.querySelector(`.bar[data-id="${e.a}"]`); ba&&ba.classList.add(e.dir==='in'?'related-in':'related-out');
+      const bb=document.querySelector(`.bar[data-id="${e.b}"]`); bb&&bb.classList.add(e.dir==='in'?'related-in':'related-out');
+    });
+  }
+  renderMinimap();
+}
+
+/* ───────── 시대순 체인 그리기 (개념 지도 & 학파·전통이 공유) ───────── */
+function drawChain(links, cls, barClass){
+  initSvgLayers(false);
+  canvas.classList.add('dimmed');
+  clearBarStates();
+  const sorted=links.map(l=>l.id).filter(id=>byId[id]).sort((a,b)=>byId[a].b-byId[b].b);
+  sorted.forEach(id=>{
+    const b=document.querySelector(`.bar[data-id="${id}"]`); b&&b.classList.add(barClass);
+  });
+  for(let i=0;i<sorted.length-1;i++){
+    const s=geo[sorted[i]], t=geo[sorted[i+1]];
+    if(!s||!t) continue;
+    curve(s,t,cls);
+  }
+  renderMinimap();
+}
+
+/* ───────── 개념 네트워크 ───────── */
+function conceptsForPerson(id){
+  return CONCEPTS.filter(c=>c.links.some(l=>l.id===id));
+}
+function drawConceptLinks(conceptId){
+  const concept=CONCEPTS.find(c=>c.id===conceptId); if(!concept) return;
+  drawChain(concept.links,'concept','concept-link');
+}
+function openConceptPanel(concept){
+  const sorted=concept.links.slice().filter(l=>byId[l.id]).sort((a,b)=>byId[a.id].b-byId[b.id].b);
+  panel.innerHTML=`
+    <button class="closebtn" id="pclose">×</button>
+    <span class="cat-tag concept-tag">핵심 개념</span>
+    <h2>${concept.name}</h2>
+    <div class="desc" style="margin-top:8px">${concept.blurb}</div>
+    <h3>이 개념으로 연결된 사상가 (${sorted.length}명, 시대순)</h3>
+    <div class="relwrap">
+      ${sorted.map(l=>{
+        const f=byId[l.id];
+        return `<span class="relchip" data-go="${l.id}">
+          <span class="rdot" style="background:${CATS[f.cat].raw}"></span>${f.name}
+          ${l.note?`<span class="note">· ${l.note}</span>`:""}</span>`;
+      }).join('')}
+    </div>
+    <div class="legend">
+      <span class="lsw" style="background:var(--concept)"></span>같은 개념으로 연결된 사상가 (보라색 실선, 시대순)<br>
+      사상가 칩을 누르면 그 인물의 상세 정보로 이동합니다.
+    </div>`;
+  panel.classList.add('open');
+  document.getElementById('pclose').onclick=closeOverlay;
+  panel.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>select(c.dataset.go,true));
+}
+function showConcept(id){
+  const concept=CONCEPTS.find(c=>c.id===id); if(!concept) return;
+  activeConcept=id; activeSchool=null; selectedId=null; traceMode=false;
+  drawConceptLinks(id);
+  openConceptPanel(concept);
+  hint.style.opacity=0;
+  announce(`개념 ${concept.name} 선택. 연결된 사상가 ${concept.links.length}명이 시대순으로 표시됩니다.`);
+  scrollToFirstOf(concept.links);
+}
+
+/* ───────── 학파·전통 네트워크 ───────── */
+function schoolsForPerson(id){
+  return SCHOOLS.filter(s=>s.links.some(l=>l.id===id));
+}
+function drawSchoolLinks(schoolId){
+  const school=SCHOOLS.find(s=>s.id===schoolId); if(!school) return;
+  drawChain(school.links,'school','school-link');
+}
+function openSchoolPanel(school){
+  const sorted=school.links.slice().filter(l=>byId[l.id]).sort((a,b)=>byId[a.id].b-byId[b.id].b);
+  panel.innerHTML=`
+    <button class="closebtn" id="pclose">×</button>
+    <span class="cat-tag school-tag">학파·전통</span>
+    <h2>${school.name}</h2>
+    <div class="desc" style="margin-top:8px">${school.blurb}</div>
+    <h3>이 계열에 속한 사상가 (${sorted.length}명, 시대순)</h3>
+    <div class="relwrap">
+      ${sorted.map(l=>{
+        const f=byId[l.id];
+        return `<span class="relchip" data-go="${l.id}">
+          <span class="rdot" style="background:${CATS[f.cat].raw}"></span>${f.name}
+          ${l.note?`<span class="note">· ${l.note}</span>`:""}</span>`;
+      }).join('')}
+    </div>
+    <div class="legend">
+      <span class="lsw" style="background:var(--school)"></span>같은 학파·전통으로 연결된 사상가 (초록색 실선, 시대순)<br>
+      칩 옆의 짧은 설명이 그 사람이 이 계열 안에서 차지하는 위치(창시·계승·비판적 수용 등)를 알려줍니다.
+    </div>`;
+  panel.classList.add('open');
+  document.getElementById('pclose').onclick=closeOverlay;
+  panel.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>select(c.dataset.go,true));
+}
+function showSchool(id){
+  const school=SCHOOLS.find(s=>s.id===id); if(!school) return;
+  activeSchool=id; activeConcept=null; selectedId=null; traceMode=false;
+  drawSchoolLinks(id);
+  openSchoolPanel(school);
+  hint.style.opacity=0;
+  announce(`학파 ${school.name} 선택. 소속 사상가 ${school.links.length}명이 시대순으로 표시됩니다.`);
+  scrollToFirstOf(school.links);
+}
+
+/* 체인의 첫(가장 이른) 인물 위치로 스크롤 */
+function scrollToFirstOf(links){
+  const firstId=links.map(l=>l.id).filter(x=>byId[x]).sort((a,b)=>byId[a].b-byId[b].b)[0];
+  if(firstId && geo[firstId]){
+    scroller.scrollTo({left:Math.max(0,geo[firstId].x1-120), top:Math.max(0,geo[firstId].cy-scroller.clientHeight/2), behavior:SMOOTH});
+  }
+}
+
+/* 개념/학파 오버레이 닫기 (공용) */
+function closeOverlay(){
+  activeConcept=null; activeSchool=null;
+  svg.innerHTML='';
+  canvas.classList.remove('dimmed');
+  clearBarStates();
+  panel.classList.remove('open');
+  document.getElementById('minimap').classList.remove('show');
+}
+
+/* ───────── 미니맵 (계보추적 / 개념 / 학파 공용) ───────── */
+const MM_W=240, MM_H=100, MM_PAD=14;
+const MM_ROW_Y={th:26, ph:50, ps:74};
+
+function chainToMinimap(links, dir, title){
+  const sorted=links.map(l=>l.id).filter(nid=>byId[nid]).sort((a,b)=>byId[a].b-byId[b].b);
+  const ids=new Set(sorted);
+  const edges=[];
+  for(let i=0;i<sorted.length-1;i++) edges.push({a:sorted[i], b:sorted[i+1], dir});
+  document.getElementById('mmTitle').textContent=title;
+  return {ids, edges};
+}
+
+function renderMinimap(){
+  const mmEl=document.getElementById('minimap');
+  const svg2=document.getElementById('minimapSvg');
+
+  let ids, edges;
+  if(traceMode && selectedId){
+    const res=traceLineage(selectedId, TRACE_DEPTH);
+    edges=res.edges;
+    ids=new Set([selectedId]);
+    edges.forEach(e=>{ids.add(e.a);ids.add(e.b);});
+    document.getElementById('mmTitle').textContent='계보 미니맵';
+  } else if(activeConcept){
+    const concept=CONCEPTS.find(c=>c.id===activeConcept);
+    if(!concept){ mmEl.classList.remove('show'); return; }
+    ({ids, edges}=chainToMinimap(concept.links,'concept','개념 미니맵'));
+  } else if(activeSchool){
+    const school=SCHOOLS.find(s=>s.id===activeSchool);
+    if(!school){ mmEl.classList.remove('show'); return; }
+    ({ids, edges}=chainToMinimap(school.links,'school','학파 미니맵'));
+  } else {
+    mmEl.classList.remove('show'); return;
+  }
+
+  let minY=Infinity, maxY=-Infinity;
+  ids.forEach(nid=>{ const f=byId[nid]; if(!f)return; minY=Math.min(minY,f.b); maxY=Math.max(maxY,f.d??NOW); });
+  if(!isFinite(minY)){ mmEl.classList.remove('show'); return; }
+  minY-=8; maxY+=8;
+  const yearRange=Math.max(maxY-minY,10);
+  const mmx = yr => MM_PAD + (yr-minY)/yearRange*(MM_W-MM_PAD*2);
+
+  let out='';
+  edges.forEach(e=>{
+    const fa=byId[e.a], fb=byId[e.b]; if(!fa||!fb)return;
+    out+=`<line x1="${mmx(fa.b).toFixed(1)}" y1="${MM_ROW_Y[fa.cat]}" x2="${mmx(fb.b).toFixed(1)}" y2="${MM_ROW_Y[fb.cat]}" class="mm${e.dir}"/>`;
+  });
+  ids.forEach(nid=>{
+    const f=byId[nid]; if(!f)return;
+    const isSel = nid===selectedId;
+    out+=`<circle cx="${mmx(f.b).toFixed(1)}" cy="${MM_ROW_Y[f.cat]}" r="${isSel?4.2:2.4}" class="mmdot ${f.cat}${isSel?' sel':''}"><title>${f.name}</title></circle>`;
+  });
+
+  svg2.innerHTML=out;
+  svg2.dataset.minY=minY; svg2.dataset.maxY=maxY;
+  document.getElementById('mmCount').textContent=ids.size+'명 · '+Math.round(minY)+'~'+Math.round(maxY);
+  mmEl.classList.add('show');
+  updateMinimapViewport();
+
+  svg2.onclick=ev=>{
+    const rect=svg2.getBoundingClientRect();
+    const relX=(ev.clientX-rect.left)/rect.width*MM_W;
+    const yr=minY+(relX-MM_PAD)/(MM_W-MM_PAD*2)*yearRange;
+    scroller.scrollTo({left:Math.max(0, x(yr)-scroller.clientWidth/2), behavior:SMOOTH});
+  };
+}
+
+/* 메인 타임라인을 스크롤할 때마다 미니맵 위의 "지금 보고 있는 구간" 사각형만 가볍게 갱신 */
+function updateMinimapViewport(){
+  if(!traceMode || !selectedId) return;
+  const svg2=document.getElementById('minimapSvg');
+  if(!svg2.dataset.minY) return;
+  const minY=parseFloat(svg2.dataset.minY), maxY=parseFloat(svg2.dataset.maxY);
+  const yearRange=Math.max(maxY-minY,10);
+  const mmx = yr => MM_PAD + (yr-minY)/yearRange*(MM_W-MM_PAD*2);
+  const viewMinYear=(scroller.scrollLeft-30)/pxPerYear+START;
+  const viewMaxYear=(scroller.scrollLeft+scroller.clientWidth-30)/pxPerYear+START;
+  const vx1=Math.max(MM_PAD, mmx(viewMinYear)), vx2=Math.min(MM_W-MM_PAD, mmx(viewMaxYear));
+  let vp=svg2.querySelector('#mmViewport');
+  if(!vp){
+    vp=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    vp.setAttribute('id','mmViewport'); vp.setAttribute('class','mmviewport');
+    vp.setAttribute('y',4); vp.setAttribute('height',MM_H-8);
+    svg2.appendChild(vp);
+  }
+  vp.setAttribute('x',vx1); vp.setAttribute('width',Math.max(2,vx2-vx1));
+}
+scroller.addEventListener('scroll', updateMinimapViewport);
+
+/* ───────── 선택/패널 ───────── */
+function select(id, scrollTo=false){
+  activeConcept=null;
+  activeSchool=null;
+  selectedId=id;
+  traceMode=false;
+  const f=byId[id];
+  const catWasHidden = !visible[f.cat] || collapsed[f.cat];
+  if(!visible[f.cat]){ visible[f.cat]=true; syncChips(); }
+  if(collapsed[f.cat]){ collapsed[f.cat]=false; }
+  if(catWasHidden) render(); else drawLinks(id);
+  openPanel(f);
+  hint.style.opacity=0;
+  announce(`${f.name}, ${yearsText(f)}, ${CATS[f.cat].label} 선택. 영향의 뿌리 ${influencedBy(id).length}명, 뻗어나간 가지 ${influenceTo(id).length}명. 자세한 내용은 상세 패널에 있습니다.`);
+  if(scrollTo){
+    const g=geo[id];
+    if(g) scroller.scrollTo({left:g.x1-scroller.clientWidth/2+150, top:g.cy-scroller.clientHeight/2, behavior:SMOOTH});
+  }
+}
+function deselect(){
+  selectedId=null;
+  activeConcept=null;
+  activeSchool=null;
+  svg.innerHTML='';
+  canvas.classList.remove('dimmed');
+  clearBarStates();
+  panel.classList.remove('open');
+  document.getElementById('minimap').classList.remove('show');
+  announce('선택이 해제되었습니다.');
+}
+
+function relChips(list){
+  if(!list.length)return `<span style="font-size:12px;color:var(--parchment-dim)">— (이 지도 안에서는 없음)</span>`;
+  return list.map(r=>{
+    const f=byId[r.id];
+    return `<span class="relchip" data-go="${r.id}">
+      <span class="rdot" style="background:${CATS[f.cat].raw}"></span>${f.name}
+      ${r.note?`<span class="note">· ${r.note}</span>`:""}</span>`;
+  }).join('');
+}
+
+/* 전체 계보 추적 모드용: 선을 눈으로 쫓는 대신 "몇 단계 떨어져 있는지" 목록으로 바로 보여준다 */
+function traceListHTML(depthsMap){
+  if(depthsMap.size===0) return `<span style="font-size:12px;color:var(--parchment-dim)">— (이 지도 안에서는 없음)</span>`;
+  const byDepth={};
+  depthsMap.forEach((d,nid)=>{ (byDepth[d]=byDepth[d]||[]).push(nid); });
+  return Object.keys(byDepth).map(Number).sort((a,b)=>a-b).map(d=>{
+    const chips=byDepth[d].map(nid=>{
+      const f=byId[nid]; if(!f)return'';
+      return `<span class="relchip" data-go="${nid}"><span class="rdot" style="background:${CATS[f.cat].raw}"></span>${f.name}</span>`;
+    }).join('');
+    return `<div class="tracegen"><span class="tgbadge">${d}단계</span><div class="relwrap">${chips}</div></div>`;
+  }).join('');
+}
+
+function openPanel(f){
+  panel.innerHTML=`
+    <button class="closebtn" id="pclose">×</button>
+    <span class="cat-tag" style="background:${CATS[f.cat].raw}">${CATS[f.cat].label}</span>
+    <h2>${f.name}</h2>
+    <div class="en">${f.en}</div>
+    <div class="years">${yearsText(f)}</div>
+    <div class="desc">${f.desc}</div>
+    ${schoolsForPerson(f.id).length ? `
+    <h3>소속 학파·전통</h3>
+    <div class="relwrap">
+      ${schoolsForPerson(f.id).map(s=>{
+        const link=s.links.find(l=>l.id===f.id);
+        return `<span class="relchip school-chip" data-school="${s.id}"><span class="rdot" style="background:var(--school)"></span>${s.name}${link&&link.note?`<span class="note">· ${link.note}</span>`:''}</span>`;
+      }).join('')}
+    </div>` : ''}
+    ${conceptsForPerson(f.id).length ? `
+    <h3>연결된 핵심 개념</h3>
+    <div class="relwrap">
+      ${conceptsForPerson(f.id).map(c=>`<span class="relchip concept-chip" data-concept="${c.id}"><span class="rdot" style="background:var(--concept)"></span>${c.name}</span>`).join('')}
+    </div>` : ''}
+    <h3>주요 저작 <span style="color:var(--parchment-dim);font-weight:400;letter-spacing:0">· 눌러서 배경·줄거리 보기</span></h3>
+    <ul class="worklist">
+      ${f.works.map((w,i)=>`
+      <li class="worklitem" data-idx="${i}" tabindex="0" role="button" aria-label="${w.t}, ${w.y}년">
+        <div class="wtop">
+          <span class="wy">${w.y}</span><span class="wt">${w.t}</span>
+          <span class="wchev">▾</span>
+        </div>
+        <div class="wdetail">
+          <div class="wrow"><b>배경</b>${w.bg}</div>
+          <div class="wrow"><b>줄거리·요지</b>${w.sum}</div>
+        </div>
+      </li>`).join('')}
+    </ul>
+    <h3>영향 관계 보기</h3>
+    <div class="tracetoggle">
+      <button class="tbtn ${!traceMode?'active':''}" data-mode="direct">직접 영향만</button>
+      <button class="tbtn ${traceMode?'active':''}" data-mode="trace">전체 계보 추적</button>
+    </div>
+    <h3>영향의 뿌리 <span style="color:var(--line-in)">←</span></h3>
+    <div class="relwrap">${traceMode ? traceListHTML(traceLineage(f.id,TRACE_DEPTH).inDepths) : relChips(influencedBy(f.id))}</div>
+    <h3>뻗어나간 가지 <span style="color:var(--line-out)">→</span></h3>
+    <div class="relwrap">${traceMode ? traceListHTML(traceLineage(f.id,TRACE_DEPTH).outDepths) : relChips(influenceTo(f.id))}</div>`;
+  panel.classList.add('open');
+  document.getElementById('pclose').onclick=deselect;
+  panel.querySelectorAll('.tbtn').forEach(b=>{
+    b.onclick=()=>{
+      traceMode = b.dataset.mode==='trace';
+      drawLinks(selectedId);
+      openPanel(byId[selectedId]);
+    };
+  });
+  panel.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>select(c.dataset.go,true));
+  panel.querySelectorAll('[data-concept]').forEach(c=>c.onclick=()=>showConcept(c.dataset.concept));
+  panel.querySelectorAll('[data-school]').forEach(c=>c.onclick=()=>showSchool(c.dataset.school));
+  panel.querySelectorAll('.worklitem').forEach(li=>{
+    const toggle=()=>li.classList.toggle('open');
+    li.addEventListener('click',toggle);
+    li.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();} });
+  });
+}
+
+/* ───────── 역사적 사건 패널 ───────── */
+function openEventPanel(ev){
+  /* 사건 앞뒤 40년 안에 활동/저작이 겹치는 인물을 자동 추천 → 사건과 사상의 연결고리 제시 */
+  const near=FIGURES.filter(f=>f.b<=ev.y+10 && (f.d??NOW)>=ev.y-10)
+    .filter(f=>f.works.some(w=>Math.abs(w.y-ev.y)<=40))
+    .sort((a,b)=>a.b-b.b).slice(0,8);
+  panel.innerHTML=`
+    <button class="closebtn" id="pclose">×</button>
+    <span class="cat-tag event-tag">역사적 사건</span>
+    <h2>${ev.name}</h2>
+    <div class="years">${ev.y}년</div>
+    <div class="desc" style="margin-top:8px">${ev.desc}</div>
+    ${near.length?`
+    <h3>이 시기를 살아낸 사상가</h3>
+    <div class="relwrap">
+      ${near.map(f=>`<span class="relchip" data-go="${f.id}">
+        <span class="rdot" style="background:${CATS[f.cat].raw}"></span>${f.name}
+        <span class="note">· ${yearsText(f)}</span></span>`).join('')}
+    </div>`:''}
+    <div class="legend">사건 표시는 헤더의 "🗓 사건" 버튼으로 켜고 끌 수 있습니다.</div>`;
+  panel.classList.add('open');
+  document.getElementById('pclose').onclick=()=>panel.classList.remove('open');
+  panel.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>select(c.dataset.go,true));
+  announce(`역사적 사건, ${ev.y}년 ${ev.name}. ${ev.desc}`);
+}
+
+/* ───────── 스크린리더 안내 ───────── */
+const srAnnounce=document.getElementById('srAnnounce');
+function announce(msg){ srAnnounce.textContent=''; requestAnimationFrame(()=>{srAnnounce.textContent=msg;}); }
+
+/* ───────── 툴팁 ───────── */
+function placeTip(ev){
+  const pad=14;
+  let tx=ev.clientX+pad, ty=ev.clientY+pad;
+  if(tx+270>innerWidth)tx=ev.clientX-270-pad;
+  tip.style.left=tx+'px';tip.style.top=ty+'px';
+}
+function showTip(ev,f){
+  if(IS_COARSE)return; /* 터치 기기: hover 툴팁 대신 탭 → 패널 */
+  tip.style.display='block';
+  tip.innerHTML=`<b>${f.name}</b><span class="yrs">${yearsText(f)}</span><br>
+    <span style="color:${CATS[f.cat].raw};font-size:11px">${CATS[f.cat].label}</span>
+    <div style="margin-top:4px;color:var(--parchment-dim);font-size:11.5px">클릭하면 영향 관계가 보입니다</div>`;
+  placeTip(ev);
+}
+function showWorkTip(ev,wy,wt,name){
+  if(IS_COARSE)return;
+  tip.style.display='block';
+  tip.innerHTML=`<b>${wy}</b> · ${name}<div style="margin-top:4px;color:var(--parchment-dim);font-size:11.5px">『${wt}』</div>`;
+  placeTip(ev);
+}
+
+/* ───────── 컨트롤 ───────── */
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('off',!visible[c.dataset.cat]));
+}
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    visible[c.dataset.cat]=!visible[c.dataset.cat];
+    syncChips();render();
+  });
+});
+document.getElementById('zoomIn').onclick=()=>zoom(1.35);
+document.getElementById('zoomOut').onclick=()=>zoom(1/1.35);
+function zoom(k){
+  const center=scroller.scrollLeft+scroller.clientWidth/2;
+  const yearAtCenter=(center-30)/pxPerYear+START;
+  pxPerYear=Math.min(4.5,Math.max(0.55,pxPerYear*k));
+  render();
+  scroller.scrollLeft=(yearAtCenter-START)*pxPerYear+30-scroller.clientWidth/2;
+}
+
+/* ───────── 모바일 핀치 줌 (두 손가락) ─────────
+   화면상 두 손가락 중점의 연도를 고정한 채 pxPerYear를 조절한다.
+   render()가 가벼운 편은 아니므로 rAF로 스로틀링. */
+let pinch=null, pinchRafPending=false;
+function touchDist(e){
+  const a=e.touches[0], b=e.touches[1];
+  return Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+}
+function touchMidX(e){ return (e.touches[0].clientX+e.touches[1].clientX)/2; }
+function zoomToward(newPx, clientX){
+  const rect=scroller.getBoundingClientRect();
+  const sx=clientX-rect.left;
+  const yearAt=(scroller.scrollLeft+sx-30)/pxPerYear+START;
+  pxPerYear=newPx;
+  render();
+  scroller.scrollLeft=(yearAt-START)*pxPerYear+30-sx;
+}
+scroller.addEventListener('touchstart',e=>{
+  if(e.touches.length===2){ pinch={d:touchDist(e), px:pxPerYear}; }
+},{passive:true});
+scroller.addEventListener('touchmove',e=>{
+  if(pinch && e.touches.length===2){
+    e.preventDefault();  /* 브라우저 기본 페이지 확대 방지 */
+    if(pinchRafPending)return;
+    pinchRafPending=true;
+    const k=touchDist(e)/pinch.d, midX=touchMidX(e);
+    requestAnimationFrame(()=>{
+      pinchRafPending=false;
+      const target=Math.min(4.5,Math.max(0.55,pinch.px*k));
+      if(Math.abs(target-pxPerYear)/pxPerYear>0.03) zoomToward(target, midX);
+    });
+  }
+},{passive:false});
+scroller.addEventListener('touchend',()=>{ pinch=null; });
+scroller.addEventListener('touchcancel',()=>{ pinch=null; });
+
+/* 시대 점프 (select — 데스크톱·모바일 공통) */
+const eraSelect=document.getElementById('eraSelect');
+ERAS.forEach((e,i)=>{
+  const o=document.createElement('option');o.value=i;o.textContent=e.name;
+  eraSelect.appendChild(o);
+});
+eraSelect.addEventListener('change',()=>{
+  if(eraSelect.value==='')return;
+  const e=ERAS[+eraSelect.value];
+  scroller.scrollTo({left:x(e.from)-40,behavior:SMOOTH});
+  eraSelect.value='';
+});
+
+/* 검색: 인물 + 개념 + 학파 */
+const search=document.getElementById('search');
+const suggest=document.getElementById('suggest');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  if(!q){suggest.style.display='none';return;}
+  const personHits=FIGURES.filter(f=>f.name.toLowerCase().includes(q)||f.en.toLowerCase().includes(q)).slice(0,7);
+  const conceptHits=CONCEPTS.filter(c=>c.name.toLowerCase().includes(q)).slice(0,5);
+  const schoolHits=SCHOOLS.filter(s=>s.name.toLowerCase().includes(q)).slice(0,5);
+  if(!personHits.length && !conceptHits.length && !schoolHits.length){suggest.style.display='none';return;}
+  suggest.innerHTML =
+    personHits.map(f=>
+      `<div data-id="${f.id}"><span class="sdot" style="background:${CATS[f.cat].raw}"></span>
+       ${f.name} <span style="color:var(--parchment-dim);font-size:11px">${yearsText(f)}</span></div>`).join('') +
+    schoolHits.map(s=>
+      `<div data-school="${s.id}"><span class="sdot" style="background:var(--school)"></span>
+       ${s.name} <span style="color:var(--parchment-dim);font-size:11px">학파 · ${s.links.length}명</span></div>`).join('') +
+    conceptHits.map(c=>
+      `<div data-concept="${c.id}"><span class="sdot" style="background:var(--concept)"></span>
+       ${c.name} <span style="color:var(--parchment-dim);font-size:11px">개념 · ${c.links.length}명</span></div>`).join('');
+  suggest.style.display='block';
+  suggest.querySelectorAll('div[data-id]').forEach(d=>d.onclick=()=>{
+    suggest.style.display='none';search.value='';select(d.dataset.id,true);
+  });
+  suggest.querySelectorAll('div[data-concept]').forEach(d=>d.onclick=()=>{
+    suggest.style.display='none';search.value='';showConcept(d.dataset.concept);
+  });
+  suggest.querySelectorAll('div[data-school]').forEach(d=>d.onclick=()=>{
+    suggest.style.display='none';search.value='';showSchool(d.dataset.school);
+  });
+});
+search.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const first=suggest.querySelector('div[data-id],div[data-concept],div[data-school]');
+    if(first){
+      suggest.style.display='none';search.value='';
+      if(first.dataset.id) select(first.dataset.id,true);
+      else if(first.dataset.school) showSchool(first.dataset.school);
+      else showConcept(first.dataset.concept);
+    }
+  }
+  if(e.key==='Escape'){suggest.style.display='none';}
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.searchwrap'))suggest.style.display='none';
+});
+scroller.addEventListener('click',e=>{ if(!e.target.closest('.bar'))deselect(); });
+
+/* 개념 지도 찾아보기 드롭다운 */
+const conceptBtn=document.getElementById('conceptBtn');
+const conceptDrop=document.getElementById('conceptDrop');
+conceptBtn.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  schoolDrop.style.display='none';
+  if(conceptDrop.style.display==='block'){conceptDrop.style.display='none';return;}
+  conceptDrop.innerHTML=CONCEPTS.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(c=>
+    `<div data-concept="${c.id}"><span class="sdot" style="background:var(--concept)"></span>
+     ${c.name} <span style="color:var(--parchment-dim);font-size:11px">${c.links.length}명</span></div>`).join('');
+  conceptDrop.style.display='block';
+  conceptDrop.querySelectorAll('div[data-concept]').forEach(d=>d.onclick=()=>{
+    conceptDrop.style.display='none';showConcept(d.dataset.concept);
+  });
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#conceptWrap'))conceptDrop.style.display='none';
+});
+
+/* 학파·전통 찾아보기 드롭다운 */
+const schoolBtn=document.getElementById('schoolBtn');
+const schoolDrop=document.getElementById('schoolDrop');
+schoolBtn.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  conceptDrop.style.display='none';
+  if(schoolDrop.style.display==='block'){schoolDrop.style.display='none';return;}
+  schoolDrop.innerHTML=SCHOOLS.map(s=>
+    `<div data-school="${s.id}"><span class="sdot" style="background:var(--school)"></span>
+     ${s.name} <span style="color:var(--parchment-dim);font-size:11px">${s.links.length}명</span></div>`).join('');
+  schoolDrop.style.display='block';
+  schoolDrop.querySelectorAll('div[data-school]').forEach(d=>d.onclick=()=>{
+    schoolDrop.style.display='none';showSchool(d.dataset.school);
+  });
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#schoolWrap'))schoolDrop.style.display='none';
+});
+
+/* 역사적 사건 표시 토글 */
+const eventBtn=document.getElementById('eventBtn');
+eventBtn.addEventListener('click',()=>{
+  eventsOn=!eventsOn;
+  eventBtn.setAttribute('aria-pressed',String(eventsOn));
+  eventBtn.style.opacity=eventsOn?'1':'.45';
+  render();
+  announce(eventsOn?'역사적 사건 표시를 켰습니다.':'역사적 사건 표시를 껐습니다.');
+});
+
+/* 글자 크기 3단계 순환 (보통 → 크게 → 아주 크게) */
+const fontBtn=document.getElementById('fontBtn');
+const FONT_LABELS=['보통','크게','아주 크게'];
+fontBtn.addEventListener('click',()=>{
+  fontStep=(fontStep+1)%3;
+  document.body.classList.toggle('fs-lg', fontStep===1);
+  document.body.classList.toggle('fs-xl', fontStep===2);
+  render();                                  /* 막대 안 이름 폰트도 다시 계산 */
+  if(selectedId&&byId[selectedId]) drawLinks(selectedId);
+  fontBtn.title=`글자 크기: ${FONT_LABELS[fontStep]}`;
+  announce(`글자 크기: ${FONT_LABELS[fontStep]}`);
+});
+
+/* 사용법 모달 */
+const helpBtn=document.getElementById('helpBtn');
+const helpBackdrop=document.getElementById('helpBackdrop');
+const helpClose=document.getElementById('helpClose');
+helpBtn.addEventListener('click',()=>helpBackdrop.classList.add('show'));
+helpClose.addEventListener('click',()=>helpBackdrop.classList.remove('show'));
+helpBackdrop.addEventListener('click',e=>{ if(e.target===helpBackdrop) helpBackdrop.classList.remove('show'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') helpBackdrop.classList.remove('show'); });
+
+/* 초기 렌더 + 힌트 자동 숨김 */
+syncHeaderH();
+render();
+/* 웹폰트 로딩 후 헤더 높이가 바뀔 수 있어 한 번 더 동기화 */
+setTimeout(syncHeaderH, 400);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderH);
+setTimeout(()=>hint.style.opacity=0, 9000);
+/* 시작 위치: 교부 시대부터 */
+scroller.scrollLeft=0;
+</script>
+</body>
+</html>
